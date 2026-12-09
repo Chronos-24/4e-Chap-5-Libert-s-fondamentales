@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les libertés fondamentales et leurs limites — Activité EMC 4e</title>
+<meta name="claude:search" content="Activité interactive de groupe d'enseignement moral et civique pour la classe de 4e : chaque groupe devient expert d'une liberté fondamentale (expression, conscience, vie privée, réunion et association, presse). Les élèves lisent des textes de loi, classent des situations autorisées ou interdites, font une recherche encadrée sur des sites officiels, rédigent un texte puis complètent un tableau de synthèse. Mise en page bleu-blanc-rouge avec lexique cliquable, accessibilité et export Word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Palette EMC : bleu République, rouge Marianne, papier officiel. */
+:root{
+  --serif:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --ui:"Source Sans 3","Segoe UI",Roboto,system-ui,Helvetica,Arial,sans-serif;
+  --fs:17px; --lh:1.6; --ls:0em; --ws:0em;
+  --bg:#eef1f6; --card:#ffffff; --ink:#161b2e; --ink2:#535a72;
+  --line:#cfd5e3; --gold:#b8933b;
+  --navy:#1b2f86; --red:#b3161b; --orange:#a85b12; --ochre:#6d5320;
+  --green:#1f6b4f; --blue:#2850a8; --purple:#5b3a8c;
+  --ok:#1f6b3f; --no:#a3181c; --focus:#1b2f86;
+  --radius:12px;
+  --shadow:0 1px 2px rgba(20,30,60,.08),0 8px 22px rgba(20,30,60,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]):not([data-theme="contrast"]){
+    --bg:#0f1220; --card:#181c2e; --ink:#e8ebf5; --ink2:#a6adc6; --line:#323954;
+    --navy:#9db1f0; --red:#f08d8f; --orange:#e5a868; --ochre:#d3bb7d;
+    --green:#80c9a6; --blue:#9db1f0; --purple:#c2a8ea; --ok:#80c9a6; --no:#f08d8f; --focus:#9db1f0;
+    --shadow:0 1px 3px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1220; --card:#181c2e; --ink:#e8ebf5; --ink2:#a6adc6; --line:#323954;
+  --navy:#9db1f0; --red:#f08d8f; --orange:#e5a868; --ochre:#d3bb7d;
+  --green:#80c9a6; --blue:#9db1f0; --purple:#c2a8ea; --ok:#80c9a6; --no:#f08d8f; --focus:#9db1f0;
+  --shadow:0 1px 3px rgba(0,0,0,.6);
+}
+:root[data-theme="contrast"]{
+  --bg:#000; --card:#000; --ink:#fff; --ink2:#ffe74d; --line:#fff; --gold:#ffe74d;
+  --navy:#ffe74d; --red:#ffe74d; --orange:#ffe74d; --ochre:#ffe74d;
+  --green:#ffe74d; --blue:#ffe74d; --purple:#ffe74d; --focus:#ffe74d;
+  --ok:#44ff88; --no:#ff6b6b; --shadow:none;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:var(--ui);font-size:var(--fs);line-height:var(--lh);
+  letter-spacing:var(--ls);word-spacing:var(--ws);-webkit-text-size-adjust:100%}
+h1,h2,h3,.tag,.lvl b,legend,.dlg h2{font-family:var(--serif)}
+body.dys{ --ui:Verdana,'Trebuchet MS',Tahoma,sans-serif; --serif:Verdana,'Trebuchet MS',Tahoma,sans-serif; }
+body.dys p,body.dys li,body.dys .doc,body.dys .qtext{max-width:62ch}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.6em 1em;z-index:999}
+.skip:focus{left:8px;top:8px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+body.nomo *{animation:none!important;transition:none!important}
+
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--navy);color:#fff;
+  box-shadow:0 2px 14px rgba(15,25,60,.25)}
+header.bar::after{content:"";display:block;height:6px;
+  background:linear-gradient(90deg,#1b2f86 0 33.3%,#fff 33.3% 66.6%,#b3161b 66.6%)}
+:root[data-theme="contrast"] header.bar{background:#000;border-bottom:2px solid #ffe74d}
+:root[data-theme="contrast"] header.bar::after{display:none}
+:root[data-theme="dark"] header.bar{background:#1c2a63}
+.bar-in{max-width:1080px;margin:0 auto;padding:.55em .8em;display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.bar h1{font-size:1em;margin:0;font-weight:700;flex:1 1 220px;min-width:0}
+.bar h1 span{display:block;font-weight:400;font-size:.8em;opacity:.88;font-family:var(--ui)}
+.bar button{font:inherit;font-size:.85em;cursor:pointer;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.08);color:#fff;padding:.45em .8em;border-radius:10px}
+.bar button:hover{background:rgba(255,255,255,.2)}
+:root[data-theme="contrast"] .bar button{border-color:#ffe74d;color:#ffe74d}
+
+.steps{max-width:1080px;margin:0 auto;padding:.4em .8em .7em;display:flex;gap:.35em;flex-wrap:wrap}
+.steps button{flex:1 1 90px;font:inherit;font-size:.78em;cursor:pointer;border:2px solid var(--line);
+  background:var(--card);color:var(--ink2);padding:.4em .3em;border-radius:10px;text-align:center}
+.steps button[aria-current="true"]{border-color:var(--navy);color:var(--ink);font-weight:700;
+  background:color-mix(in srgb,var(--navy) 12%,var(--card))}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.steps button.done[aria-current="true"]{color:var(--ink)}
+.steps b{display:block;font-size:1.05em}
+
+main{max-width:1080px;margin:0 auto;padding:1em .8em 4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1em 1.2em;margin:0 0 1.1em;box-shadow:var(--shadow);position:relative}
+.card>h2{margin:.1em 0 .6em;font-size:1.22em;font-weight:700}
+.card h3{margin:1.2em 0 .5em;font-size:1.03em}
+.tag{display:inline-block;font-size:.76em;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;padding:.25em .7em;border-radius:999px;color:#fff;margin-bottom:.5em}
+:root[data-theme="contrast"] .tag{background:#000!important;color:#ffe74d;border:2px solid #ffe74d}
+.doc{border-left:5px solid var(--line);padding:.1em 0 .1em 1em;margin:.7em 0}
+.doc p{margin:.45em 0}
+.doc ul{margin:.3em 0;padding-left:1.3em}
+.law{background:color-mix(in srgb,var(--navy) 6%,var(--card));border:1px solid var(--line);border-radius:10px;
+  padding:.5em .9em;margin:.6em 0}
+.law .ref{font-size:.82em;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+.src{font-size:.82em;color:var(--ink2);font-style:italic}
+.hint-note{font-size:.88em;color:var(--ink2)}
+figure{margin:.8em 0}
+figcaption{font-size:.82em;color:var(--ink2);font-style:italic;margin-top:.3em}
+.demandes{counter-reset:d;list-style:none;padding:0;margin:.6em 0}
+.demandes li{counter-increment:d;display:flex;gap:.6em;align-items:baseline;padding:.35em .6em;margin:.3em 0;
+  border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.demandes li::before{content:counter(d);font-weight:700;color:#fff;background:var(--red);border-radius:999px;
+  min-width:1.7em;height:1.7em;display:inline-grid;place-items:center;font-size:.85em}
+:root[data-theme="contrast"] .demandes li::before{background:#000;color:#ffe74d;border:2px solid #ffe74d}
+
+button.b{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);padding:.5em .9em}
+button.b:hover{border-color:var(--navy)}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+:root[data-theme="contrast"] button.primary{background:#000;color:#ffe74d}
+.row{display:flex;gap:.6em;flex-wrap:wrap;align-items:center;margin-top:1em}
+.spacer{flex:1}
+
+.ex{border:2px dashed var(--line);border-radius:var(--radius);padding:.9em 1em;margin:.9em 0}
+.ex>p.qtext{margin:.1em 0 .8em;font-weight:600}
+.opt{display:flex;align-items:flex-start;gap:.6em;border:2px solid var(--line);
+  border-radius:10px;padding:.55em .7em;margin:.35em 0;background:var(--card);cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt input{margin-top:.25em;width:1.1em;height:1.1em;flex:0 0 auto}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.opt.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--card))}
+.opt .mark{font-weight:700;margin-left:auto;white-space:nowrap}
+.item{border:2px solid var(--line);border-radius:10px;padding:.55em .7em;margin:.4em 0;
+  background:var(--card);display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+.item .txt{flex:1 1 220px;min-width:0}
+.item .mini{font:inherit;font-size:.8em;cursor:pointer;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:8px;padding:.3em .6em}
+.item .mini[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="contrast"] .item .mini[aria-pressed="true"]{background:#000;color:#ffe74d}
+.item.good{border-color:var(--ok)} .item.bad{border-color:var(--no)}
+.item .mark{font-weight:700;white-space:nowrap}
+.ord{display:flex;gap:.3em}
+.ord button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);
+  color:var(--ink);border-radius:8px;width:2.2em;height:2.2em;line-height:1}
+.fb{margin-top:.8em;padding:.7em .9em;border-radius:10px;font-size:.95em;border:2px solid var(--line)}
+.fb.ok{border-color:var(--ok);color:var(--ok)}
+.fb.no{border-color:var(--no);color:var(--no)}
+.fb.neutral{border-color:var(--line);color:var(--ink2)}
+.fb.ok>span,.fb.no>span,.fb.neutral>span{color:var(--ink)}
+.aide{margin-top:.7em}
+.aide>button{font:inherit;font-size:.88em;cursor:pointer;border:2px solid var(--ochre);
+  background:transparent;color:var(--ochre);border-radius:999px;padding:.35em .9em;margin-right:.4em}
+.aidebox{margin-top:.6em;padding:.7em .9em;border-left:5px solid var(--ochre);
+  background:color-mix(in srgb,var(--ochre) 9%,var(--card));border-radius:0 10px 10px 0;font-size:.95em}
+.alerte{margin:.7em 0;padding:.7em .9em;border-left:5px solid var(--red);
+  background:color-mix(in srgb,var(--red) 7%,var(--card));border-radius:0 10px 10px 0;font-size:.95em}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);
+  border-radius:10px;padding:.5em .7em;width:100%;max-width:100%}
+textarea{min-height:11em;line-height:1.7;resize:vertical}
+label.fl{display:block;font-weight:600;margin:.8em 0 .3em}
+.inline{display:inline-block;width:auto;min-width:7em;max-width:14em;margin:0 .2em}
+.lvl{display:grid;gap:.8em;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.lvl button{font:inherit;text-align:left;cursor:pointer;border:3px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:var(--radius);padding:.9em 1em}
+.lvl button:hover{border-color:var(--navy)}
+.lvl button[aria-pressed="true"]{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 10%,var(--card))}
+.lvl b{display:block;font-size:1.1em;margin-bottom:.2em}
+.lvl span{font-size:.88em;color:var(--ink2)}
+button.lex{font:inherit;cursor:help;background:none;border:none;padding:0;color:var(--blue);
+  border-bottom:2px dotted var(--blue);line-height:inherit;text-align:inherit}
+button.lex:hover{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+button.lex::after{content:"\00a0\25BE";font-size:.75em;vertical-align:.15em}
+:root[data-theme="contrast"] button.lex{color:#ffe74d;border-bottom-color:#ffe74d}
+.pop{position:fixed;z-index:300;max-width:min(340px,86vw);background:var(--card);color:var(--ink);
+  border:2px solid var(--navy);border-radius:12px;padding:.85em 1em .9em;
+  box-shadow:0 12px 34px rgba(15,25,60,.35);font-size:.95em;line-height:1.55}
+.pop[hidden]{display:none}
+.pop .popterm{font-family:var(--serif);font-weight:700;font-size:1.1em;color:var(--red);margin:0 1.6em .25em 0}
+.pop .popdef{margin:0}
+.pop .popclose{position:absolute;top:.35em;right:.4em;font:inherit;line-height:1;cursor:pointer;
+  background:none;border:none;color:var(--ink2);padding:.25em .4em;border-radius:6px}
+table.rec{width:100%;border-collapse:collapse;font-size:.92em;margin:.6em 0}
+table.rec th,table.rec td{border:1px solid var(--line);padding:.45em .6em;text-align:left;vertical-align:top}
+table.rec th{background:color-mix(in srgb,var(--navy) 10%,var(--card))}
+.rep{border:2px solid var(--line);border-radius:10px;padding:.7em .9em;margin:.5em 0}
+dialog{border:none;border-radius:var(--radius);padding:0;max-width:min(560px,94vw);
+  background:var(--card);color:var(--ink);box-shadow:0 10px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,25,.6)}
+.dlg{padding:1.2em 1.3em}
+.dlg h2{margin:.1em 0 .8em;font-size:1.15em}
+fieldset{border:2px solid var(--line);border-radius:10px;margin:.8em 0;padding:.7em .9em}
+legend{font-weight:700;font-size:.92em;padding:0 .4em}
+.seg{display:flex;gap:.35em;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.9em;cursor:pointer;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:8px;padding:.35em .7em}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="contrast"] .seg button[aria-pressed="true"]{background:#000;color:#ffe74d;border-color:#ffe74d}
+.speak{font:inherit;font-size:.82em;cursor:pointer;border:2px solid var(--blue);background:transparent;
+  color:var(--blue);border-radius:999px;padding:.25em .75em;margin-left:.4em;white-space:nowrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:1.2em;z-index:200;
+  background:var(--navy);color:#fff;padding:.6em 1.1em;border-radius:999px;font-size:.9em;box-shadow:var(--shadow)}
+@media print{
+  header.bar,.steps,.row,.aide,.speak,dialog{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar">
+  <div class="bar-in">
+    <h1 id="barTitle"></h1>
+    <button type="button" id="btnHome">🏠 Accueil &amp; niveau</button>
+    <button type="button" id="btnA11y" aria-haspopup="dialog">⚙ Affichage &amp; lecture</button>
+    <button type="button" id="btnSave">💾 Sauvegarder</button>
+    <button type="button" id="btnExport">📤 Exporter</button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Progression dans l’activité"></nav>
+</header>
+<main id="main"><div id="app"></div></main>
+<div aria-live="polite" class="sr" id="live"></div>
+<div id="pop" class="pop" role="dialog" aria-labelledby="popTerm" hidden>
+  <button type="button" class="popclose" id="popClose" aria-label="Fermer la définition">✕</button>
+  <p class="popterm" id="popTerm"></p><p class="popdef" id="popDef"></p><div id="popTTS"></div>
+</div>
+<dialog id="dlgA11y" aria-labelledby="a11yTitle"><div class="dlg">
+  <h2 id="a11yTitle">Affichage et lecture</h2>
+  <p class="hint-note">Ces réglages sont enregistrés sur cet ordinateur. Ils ne modifient pas ton travail.</p>
+  <fieldset><legend>Taille du texte</legend><div class="seg" id="segSize" role="group">
+    <button type="button" data-v="15">Petit</button><button type="button" data-v="17">Normal</button>
+    <button type="button" data-v="20">Grand</button><button type="button" data-v="24">Très grand</button></div></fieldset>
+  <fieldset><legend>Confort de lecture</legend><div class="seg" id="segRead" role="group">
+    <button type="button" data-k="dys" aria-pressed="false">Police espacée (dys)</button>
+    <button type="button" data-k="lh" aria-pressed="false">Interligne large</button>
+    <button type="button" data-k="nomo" aria-pressed="false">Sans animation</button></div></fieldset>
+  <fieldset><legend>Couleurs</legend><div class="seg" id="segTheme" role="group">
+    <button type="button" data-v="light">Clair</button><button type="button" data-v="dark">Sombre</button>
+    <button type="button" data-v="contrast">Contraste élevé</button></div></fieldset>
+  <fieldset><legend>Lecture à voix haute</legend><div class="seg" id="segTTS" role="group">
+    <button type="button" data-k="tts" aria-pressed="false">Afficher les boutons « Écouter »</button></div>
+    <p class="hint-note" id="ttsNote" style="margin:.5em 0 0"></p></fieldset>
+  <div class="row"><span class="spacer"></span><button type="button" class="b primary" id="a11yClose">Fermer</button></div>
+</div></dialog>
+<dialog id="dlgExport" aria-labelledby="exTitle"><div class="dlg">
+  <h2 id="exTitle">Exporter mon travail</h2>
+  <p class="hint-note">Ton travail est enregistré automatiquement sur cet ordinateur. Pour le rendre, choisis une option. Le fichier .json te permet de reprendre ton travail plus tard, ou sur un autre ordinateur, depuis la page d’accueil.</p>
+  <div class="row" style="flex-direction:column;align-items:stretch">
+    <button type="button" class="b primary" id="exDocx">⬇ Télécharger en Word (.docx)</button>
+    <button type="button" class="b" id="exJson">💾 Sauvegarder mon travail (.json)</button>
+    <button type="button" class="b" id="exCopy">📋 Copier mon travail (pour le coller dans Éléa)</button>
+    <button type="button" class="b" id="exPrint">🖨 Imprimer / enregistrer en PDF</button>
+  </div>
+  <div class="row"><span class="spacer"></span><button type="button" class="b" id="exClose">Fermer</button></div>
+</div></dialog>
+
+<script>
+"use strict";
+const el = (t,a={},...k)=>{ const n=document.createElement(t);
+  for(const [p,v] of Object.entries(a)){
+    if(p==="class") n.className=v; else if(p==="html") n.innerHTML=v; else if(p==="text") n.textContent=v;
+    else if(p==="value") n.value=(v==null?"":v); else if(p==="checked") n.checked=!!v;
+    else if(p.startsWith("on")) n.addEventListener(p.slice(2),v);
+    else if(v!==null&&v!==false&&v!==undefined) n.setAttribute(p,v===true?"":v);
+  }
+  k.flat().forEach(c=>{ if(c==null||c===false) return; n.appendChild(typeof c==="string"?document.createTextNode(c):c); });
+  return n; };
+</script>
+<script>
+"use strict";
+/* ======================= DONNÉES DE L’ACTIVITÉ ======================= */
+/* ===== Activité : Les libertés fondamentales et leurs limites (travail de groupe) ===== */
+const SITES_BASE = [
+ ["Éducadroit (Défenseur des droits)","https://www.educadroit.fr"],
+ ["Vie publique","https://www.vie-publique.fr"],
+ ["Service public","https://www.service-public.gouv.fr"]
+];
+const ORDRE_LIB = ["expression","conscience","vieprivee","reunion","presse"];
+const AUT = ["Autorisé","Interdit"];
+const RAISONS = ["Protéger les droits des autres","Protéger l’ordre public"];
+
+const LIB = {
+ expression:{
+  nom:"La liberté d’expression", court:"Expression", emoji:"🗣", col:"var(--navy)",
+  sites:[...SITES_BASE,["Amnesty International France","https://www.amnesty.fr"]],
+  docs:()=>[
+   docBox("📄 Document 1 — Déclaration des droits de l’homme et du citoyen (1789), article 11","var(--navy)",[
+    lawBox("Texte original",["« La libre communication des pensées et des opinions est un des droits les plus précieux de l’Homme : tout Citoyen peut donc parler, écrire, imprimer librement, sauf à répondre de l’abus de cette liberté dans les cas déterminés par la Loi. »"]),
+    P("**En clair :** chacun peut dire et écrire ce qu’il pense. Mais celui qui abuse de cette liberté doit en répondre devant la justice, dans les cas que la **loi** a prévus.")],
+    "Article 11 de la Déclaration de 1789. La libre communication des pensées et des opinions est un des droits les plus précieux de l’Homme. Chacun peut parler, écrire, imprimer librement, mais doit répondre de l’abus de cette liberté dans les cas prévus par la loi."),
+   docBox("📄 Document 2 — Convention européenne des droits de l’homme (1950), article 10","var(--navy)",[
+    lawBox("Extrait",["« Toute personne a droit à la liberté d’expression. Ce droit comprend la liberté d’opinion et la liberté de recevoir ou de communiquer des informations ou des idées […]. »"]),
+    P("**En clair :** la loi peut limiter cette liberté, mais seulement si c’est **nécessaire** dans une démocratie : pour la sécurité, l’**ordre public**, la santé, ou pour protéger la réputation et les droits des autres.")],
+    "Article 10 de la Convention européenne des droits de l’homme. Toute personne a droit à la liberté d’expression : la liberté d’opinion, et celle de recevoir ou de communiquer des informations. La loi peut la limiter seulement si c’est nécessaire."),
+   docBox("📄 Document 3 — Les limites fixées par la loi","var(--navy)",[
+    P("La loi du 29 juillet 1881 sur la liberté de la presse et le Code pénal punissent notamment :"),
+    UL(["l’**injure** : une insulte ou une expression méprisante envers une personne ;",
+        "la **diffamation** : une accusation qui porte atteinte à l’honneur d’une personne, à propos d’un fait précis ;",
+        "la **provocation à la haine** ou à la violence, notamment raciste, antisémite ou homophobe ;",
+        "les **menaces** et le **cyberharcèlement**."]),
+    P("Ces règles s’appliquent **aussi sur Internet** et sur les réseaux sociaux."),
+    el("p",{class:"src"},"Sources : loi du 29 juillet 1881 ; Code pénal ; vie-publique.fr.")],
+    "Document 3. La loi punit l’injure, la diffamation, la provocation à la haine ou à la violence, les menaces et le cyberharcèlement, aussi sur Internet.")
+  ],
+  comp:(D,X)=>{
+   const a={id:"ex1a",type:"qcm",q:"D’après l’article 11 de la Déclaration de 1789, la liberté d’expression est-elle sans limite ?",
+    options:["Non : on doit répondre de ses abus dans les cas prévus par la loi","Oui : on peut tout dire","Non : il faut l’autorisation du gouvernement pour s’exprimer"],answer:0,
+    aides:["Relis la fin de l’article : « sauf à répondre de l’abus… »."],fb:"La liberté est la règle ; la loi fixe seulement les abus qui seront punis."};
+   const b={id:"ex1b",type:"multi",q:"Que comprend la liberté d’expression d’après la Convention européenne ? Coche tout ce qui convient.",
+    options:[["Avoir ses opinions",true],["Recevoir des informations",true],["Communiquer des informations ou des idées",true],["Insulter quelqu’un",false]],
+    aides:["Relis l’extrait du document 2."],fb:"S’exprimer, c’est aussi pouvoir s’informer : la liberté d’expression protège celui qui parle et celui qui écoute."};
+   const c={id:"ex1c",type:"qcm",q:"Quelle est la différence entre l’injure et la diffamation ?",
+    options:["La diffamation accuse d’un fait précis, l’injure est une insulte sans fait précis","C’est la même chose","L’injure est autorisée, pas la diffamation"],answer:0,
+    aides:["Compare les deux définitions du document 3."],fb:"« Tu es nul » est une injure ; « il a volé la caisse du club » (si c’est faux) est une diffamation."};
+   return X?[a,b,c]:D?[a,c]:[a,b,c];
+  },
+  cas:[["Critiquer un film ou un livre sur un réseau social",0],["Dire dans un débat que l’on n’est pas d’accord avec une loi",0],["Publier un message raciste",1],["Écrire faussement qu’un camarade a volé un téléphone",1],["Envoyer chaque jour des messages moqueurs à un élève",1],["Faire une caricature d’un responsable politique",0]],
+  raisons:[["Interdire l’injure et la diffamation",0],["Interdire la provocation à la violence pendant une émeute",1],["Interdire le cyberharcèlement",0]],
+  inst:{q:"Un élève est victime de propos haineux en ligne. Qui peut sanctionner l’auteur ?",
+   options:["Le juge (la justice), après une plainte","Le Défenseur des droits, qui met des amendes","La CNIL","Le principal du collège, en prison"],answer:0,
+   fb:"C’est le juge qui sanctionne les abus de la liberté d’expression. On peut aussi signaler un contenu illégal sur la plateforme Pharos et appeler le 3018. En dernier recours, la CEDH peut condamner un État qui limite trop la liberté d’expression."},
+  piste:"Piste pour une situation réelle : en 2013, la CEDH a condamné la France pour avoir sanctionné un homme qui avait brandi une pancarte moqueuse contre le président de la République (affaire Eon contre France). Cherche ce que la Cour a jugé.",
+  trous:[["La liberté d’expression, c’est le droit de dire et d’","t1"," ce que l’on pense."],
+         ["Par exemple, on peut ","t2"," un film sur un réseau social."],
+         ["Mais la loi interdit l’","t3",", la ","t4"," et la provocation à la ","t5","."],
+         ["Ces règles s’appliquent aussi sur ","t6","."],
+         ["La ","t7"," sanctionne les abus, et la ","t8"," peut condamner un État qui limite trop cette liberté."]],
+  banque:"écrire • critiquer • injure • diffamation • haine • Internet • justice • CEDH",
+  mots:["opinion","injure","diffamation","haine","loi","Internet","justice","Convention européenne des droits de l’homme","CEDH"],
+  syn:["Dire, écrire, publier ses idées","Critiquer un film, débattre","Injure, diffamation, haine, menaces","Le juge, la CEDH"]
+ },
+ conscience:{
+  nom:"La liberté de conscience", court:"Conscience", emoji:"🕊", col:"var(--purple)",
+  sites:[...SITES_BASE],
+  docs:()=>[
+   docBox("📄 Document 1 — Déclaration des droits de l’homme et du citoyen (1789), article 10","var(--purple)",[
+    lawBox("Texte original",["« Nul ne doit être inquiété pour ses opinions, même religieuses, pourvu que leur manifestation ne trouble pas l’ordre public établi par la Loi. »"]),
+    P("**En clair :** personne ne peut être menacé ou puni à cause de ses idées ou de sa religion. On peut croire, ne pas croire, ou changer de religion. La seule limite : ne pas troubler l’**ordre public**.")],
+    "Article 10 de la Déclaration de 1789. Nul ne doit être inquiété pour ses opinions, même religieuses, pourvu que leur manifestation ne trouble pas l’ordre public établi par la loi."),
+   docBox("📄 Document 2 — Loi du 9 décembre 1905, article 1er","var(--purple)",[
+    lawBox("Texte original",["« La République assure la liberté de conscience. Elle garantit le libre exercice des cultes sous les seules restrictions édictées ci-après dans l’intérêt de l’ordre public. »"]),
+    lawBox("Convention européenne des droits de l’homme (1950), article 9 — extrait",["« Toute personne a droit à la liberté de pensée, de conscience et de religion ; ce droit implique la liberté de changer de religion ou de conviction […]. »"])],
+    "Loi de 1905, article 1. La République assure la liberté de conscience et garantit le libre exercice des cultes, dans l’intérêt de l’ordre public. Article 9 de la Convention européenne : liberté de pensée, de conscience et de religion, et liberté d’en changer."),
+   docBox("📄 Document 3 — Les limites fixées par la loi","var(--purple)",[
+    UL(["Il est interdit d’**imposer** une religion ou une croyance à quelqu’un, ou de faire pression sur lui pour qu’il en change.",
+        "Il est interdit de **discriminer** une personne à cause de sa religion ou de son absence de religion (refus d’embauche, de logement…).",
+        "Une croyance ne permet pas de **désobéir à la loi** ni de mettre en danger les autres. Les appels à la violence sont punis.",
+        "**À l’école publique :** depuis la loi du 15 mars 2004, les élèves ne peuvent pas porter de signes ou de tenues qui montrent de façon visible une appartenance religieuse. Cette règle protège la liberté de conscience de chaque élève."]),
+    el("p",{class:"src"},"Sources : Code pénal ; Code de l’éducation, art. L. 141-5-1 ; vie-publique.fr.")],
+    "Document 3. Il est interdit d’imposer une religion, de discriminer quelqu’un à cause de sa religion, ou d’utiliser une croyance pour désobéir à la loi. À l’école publique, depuis 2004, les signes religieux visibles sont interdits aux élèves.")
+  ],
+  comp:(D,X)=>{
+   const a={id:"co1a",type:"multi",q:"Que protège la liberté de conscience ? Coche tout ce qui convient.",
+    options:[["Le droit de croire en une religion",true],["Le droit de ne pas croire",true],["Le droit de changer de religion",true],["Le droit d’obliger les autres à partager sa croyance",false]],
+    aides:["Relis l’article 9 de la Convention européenne."],fb:"Croire, ne pas croire, changer : la liberté de conscience protège toutes les convictions, à égalité."};
+   const b={id:"co1b",type:"qcm",q:"D’après l’article 10 de la Déclaration de 1789, quelle est la limite de cette liberté ?",
+    options:["Ne pas troubler l’ordre public établi par la loi","Ne pas parler de religion en public","Avoir la même religion que la majorité"],answer:0,
+    aides:["Relis la fin de l’article : « pourvu que… »."],fb:"On peut manifester ses convictions, tant qu’on ne trouble pas l’ordre public."};
+   const c={id:"co1c",type:"qcm",q:"Pourquoi l’école publique interdit-elle aux élèves les signes religieux visibles ?",
+    options:["Pour protéger la liberté de conscience de chaque élève, sans pression","Pour interdire aux élèves d’avoir une religion","Pour obliger tous les élèves à avoir la même religion"],answer:0,
+    aides:["Relis la dernière phrase du document 3."],fb:"À l’école, chacun garde ses convictions, mais on évite les pressions entre élèves : c’est une protection, pas une interdiction de croire."};
+   return D?[a,b]:[a,b,c];
+  },
+  cas:[["Pratiquer sa religion dans un lieu de culte",0],["Ne croire en aucune religion",0],["Refuser d’embaucher quelqu’un à cause de sa religion",1],["Se moquer chaque jour d’un camarade à cause de sa religion",1],["Changer de religion à l’âge adulte",0],["Forcer un ami à prier avec soi",1]],
+  raisons:[["Interdire de discriminer quelqu’un pour sa religion",0],["Interdire un rassemblement religieux qui bloquerait une autoroute",1],["Interdire de faire pression sur quelqu’un pour qu’il change de religion",0]],
+  inst:{q:"Une personne se voit refuser un logement à cause de sa religion. Qui peut l’aider gratuitement ?",
+   options:["Le Défenseur des droits, qui lutte contre les discriminations","La CNIL","Le Parlement","Personne : c’est autorisé"],answer:0,
+   fb:"Le Défenseur des droits aide les victimes de discriminations ; la justice peut punir l’auteur, et la CEDH peut condamner un État."},
+  piste:"Piste pour une situation réelle : cherche sur educadroit.fr ou vie-publique.fr ce qu’est une discrimination religieuse et un exemple traité par le Défenseur des droits.",
+  trous:[["La liberté de conscience, c’est le droit de ","t1"," ou de ne pas croire, et de ","t2"," de religion."],
+         ["Elle est garantie par la Déclaration de 1789 et par la loi de ","t3","."],
+         ["Mais la loi interdit d’","t4"," une religion et de ","t5"," une personne à cause de sa religion."],
+         ["À l’école publique, les signes religieux ","t6"," sont interdits aux élèves."],
+         ["La ","t7",", le ","t8"," et la CEDH protègent cette liberté."]],
+  banque:"croire • changer • 1905 • imposer • discriminer • visibles • justice • Défenseur des droits",
+  mots:["croire","religion","ordre public","1905","discrimination","laïcité","justice","Défenseur des droits","CEDH"],
+  syn:["Croire, ne pas croire, changer de religion","Pratiquer sa religion, ou aucune","Pas de pression, pas de discrimination, ordre public","La justice, le Défenseur des droits, la CEDH"]
+ },
+ vieprivee:{
+  nom:"Le droit au respect de la vie privée", court:"Vie privée", emoji:"🔒", col:"var(--green)",
+  sites:[...SITES_BASE,["CNIL","https://www.cnil.fr"]],
+  docs:()=>[
+   docBox("📄 Document 1 — Code civil, article 9","var(--green)",[
+    lawBox("Texte original",["« Chacun a droit au respect de sa vie privée. »"]),
+    P("**En clair :** ce droit protège ta famille, ton domicile, ta santé, tes messages, tes photos, ton **image** et tes **données personnelles**. Personne ne peut les dévoiler sans ton accord.")],
+    "Article 9 du Code civil. Chacun a droit au respect de sa vie privée."),
+   docBox("📄 Document 2 — Convention européenne des droits de l’homme (1950), article 8","var(--green)",[
+    lawBox("Extrait",["« Toute personne a droit au respect de sa vie privée et familiale, de son domicile et de sa correspondance. »"]),
+    P("**En clair :** l’État ne peut limiter ce droit que si la loi le prévoit et si c’est **nécessaire** : pour la sécurité, la santé, l’**ordre public** ou pour protéger les droits des autres (par exemple, dans une enquête de police contrôlée par un juge).")],
+    "Article 8 de la Convention européenne. Toute personne a droit au respect de sa vie privée et familiale, de son domicile et de sa correspondance."),
+   docBox("📄 Document 3 — Ce que la loi interdit","var(--green)",[
+    UL(["**Diffuser l’image** d’une personne sans son accord : c’est une atteinte au **droit à l’image** (Code civil).",
+        "**Photographier ou filmer** quelqu’un dans un lieu privé sans son accord, ou enregistrer ses paroles en secret : c’est un délit (Code pénal, art. 226-1).",
+        "**Lire les messages** de quelqu’un ou fouiller son téléphone sans autorisation : c’est une atteinte au secret des correspondances.",
+        "**Collecter ou diffuser des données personnelles** (adresse, numéro, notes…) sans raison légale : c’est interdit par le RGPD, le règlement européen sur la protection des données.",
+        "En France, avant **15 ans**, l’accord d’un parent est nécessaire pour que tes données soient utilisées par un réseau social."]),
+    el("p",{class:"src"},"Sources : Code civil ; Code pénal, art. 226-1 et 226-15 ; RGPD (2018) ; cnil.fr.")],
+    "Document 3. La loi interdit de diffuser l’image d’une personne sans son accord, de la filmer en secret dans un lieu privé, de lire ses messages, ou d’utiliser ses données personnelles sans raison légale.")
+  ],
+  comp:(D,X)=>{
+   const a={id:"vp1a",type:"multi",q:"Que protège le droit à la vie privée ? Coche tout ce qui convient.",
+    options:[["Mes messages",true],["Mon image",true],["Mon domicile",true],["Mes données personnelles",true],["Mes notes publiées par le collège dans la presse",false]],
+    aides:["Relis le document 1 « En clair »."],fb:"Tout ce qui te concerne personnellement est protégé : tu décides de ce qui est rendu public."};
+   const b={id:"vp1b",type:"qcm",q:"Quelle institution française protège les données personnelles ?",
+    options:["La CNIL","Le Parlement européen","La police municipale"],answer:0,
+    aides:["Son nom contient le mot « libertés »."],fb:"La CNIL (Commission nationale de l’informatique et des libertés) contrôle et peut sanctionner ceux qui utilisent mal nos données."};
+   const c={id:"vp1c",type:"qcm",q:"Dans quel cas l’État peut-il limiter le droit à la vie privée ?",
+    options:["Si la loi le prévoit et que c’est nécessaire, par exemple pour une enquête contrôlée par un juge","Quand il le souhaite","Jamais"],answer:0,
+    aides:["Relis le « En clair » du document 2.","Pense à l’activité sur le policier et le téléphone."],fb:"La vie privée n’est pas absolue, mais une atteinte doit être prévue par la loi, nécessaire et contrôlée."};
+   return D?[a,b]:[a,b,c];
+  },
+  cas:[["Publier la photo d’un camarade avec son accord",0],["Publier la photo d’un camarade sans son accord",1],["Lire en cachette les messages de son frère",1],["Partager son propre avis sur un film",0],["Diffuser l’adresse d’un élève sur un groupe de classe",1],["Refuser qu’une application utilise sa localisation",0]],
+  raisons:[["Interdire de diffuser la photo de quelqu’un sans son accord",0],["Permettre à la police d’examiner le téléphone d’un suspect d’attentat, sur décision d’un juge",1],["Interdire de lire les messages d’un autre",0]],
+  inst:{q:"Un site utilise tes données personnelles sans ton accord. À qui peux-tu t’adresser ?",
+   options:["À la CNIL, qui peut sanctionner le site","Au Défenseur des droits, qui fixe les règles des réseaux","Au Conseil municipal","À personne"],answer:0,
+   fb:"La CNIL reçoit les plaintes et peut infliger des amendes. La justice peut aussi condamner l’auteur d’une atteinte à la vie privée, et la CEDH un État."},
+  piste:"Piste pour une situation réelle : en 2022, la CNIL a infligé une amende de 20 millions d’euros à l’entreprise Clearview AI, qui récupérait des photos de visages sur Internet sans autorisation. Cherche-le sur cnil.fr.",
+  trous:[["Le droit à la vie privée protège mes ","t1",", mon ","t2"," et mes données personnelles."],
+         ["Par exemple, je peux refuser qu’on publie ma ","t3","."],
+         ["La loi interdit de diffuser l’image de quelqu’un sans son ","t4"," et de fouiller son ","t5","."],
+         ["Avant ","t6"," ans, un parent doit donner son accord pour mes données sur un réseau social."],
+         ["La ","t7",", la ","t8"," et la CEDH protègent ce droit."]],
+  banque:"messages • domicile • photo • accord • téléphone • 15 • justice • CNIL",
+  mots:["vie privée","image","données personnelles","accord","CNIL","RGPD","justice","Convention européenne des droits de l’homme"],
+  syn:["Protéger ce qui est personnel","Refuser la diffusion de sa photo","Pas de diffusion sans accord, secret des messages","La justice, la CNIL, la CEDH"]
+ },
+ reunion:{
+  nom:"Les libertés de réunion, de manifestation et d’association", court:"Réunion", emoji:"✊", col:"var(--orange)",
+  sites:[...SITES_BASE],
+  docs:()=>[
+   docBox("📄 Document 1 — Convention européenne des droits de l’homme (1950), article 11","var(--orange)",[
+    lawBox("Extrait",["« Toute personne a droit à la liberté de réunion pacifique et à la liberté d’association, y compris le droit de fonder avec d’autres des syndicats et de s’affilier à des syndicats pour la défense de ses intérêts. »"]),
+    P("**En clair :** on peut se réunir, manifester et créer des groupes. L’État ne peut limiter ces libertés que si c’est **nécessaire** : sécurité, **ordre public**, santé, droits des autres.")],
+    "Article 11 de la Convention européenne. Toute personne a droit à la liberté de réunion pacifique et à la liberté d’association, y compris le droit de fonder des syndicats."),
+   docBox("📄 Document 2 — Manifester sur la voie publique","var(--orange)",[
+    lawBox("Code de la sécurité intérieure, articles L. 211-1 à L. 211-4 (résumé)",[
+     "Une **manifestation** sur la voie publique doit être **déclarée** à la mairie ou à la préfecture, entre 15 jours et 3 jours avant.",
+     "Le maire ou le préfet peut l’**interdire** s’il pense qu’elle risque de **troubler gravement l’ordre public**. Les organisateurs peuvent contester cette interdiction en urgence devant un juge."]),
+    P("**À distinguer :** une **réunion** publique (dans une salle, par exemple) est libre : elle n’a pas besoin d’être déclarée.")],
+    "Document 2. Une manifestation sur la voie publique doit être déclarée à la mairie ou à la préfecture, entre 15 et 3 jours avant. Elle peut être interdite si elle risque de troubler gravement l’ordre public ; on peut contester devant un juge."),
+   docBox("📄 Document 3 — Loi du 1er juillet 1901 sur les associations","var(--orange)",[
+    lawBox("Article 2 — texte original",["« Les associations de personnes pourront se former librement sans autorisation ni déclaration préalable […]. »"]),
+    P("Une association rassemble des personnes autour d’un projet commun (sport, culture, solidarité…), sans chercher à faire des bénéfices. Elle est déclarée en préfecture si elle veut avoir des droits (un compte bancaire, par exemple)."),
+    P("**La limite :** un groupe qui provoque à la violence ou à la haine peut être **dissous** par le gouvernement. Il peut contester cette décision devant le juge."),
+    el("p",{class:"src"},"Sources : loi du 1er juillet 1901 ; Code de la sécurité intérieure, art. L. 211-1 et suivants, L. 212-1 ; vie-publique.fr.")],
+    "Document 3. Loi de 1901 : les associations se forment librement, sans autorisation. Un groupe qui provoque à la violence ou à la haine peut être dissous.")
+  ],
+  comp:(D,X)=>{
+   const a={id:"re1a",type:"sort",q:"Que faut-il faire avant ?",cats:["Rien : c’est libre","Une déclaration"],
+    items:[["Organiser une manifestation dans la rue",1],["Organiser une réunion publique dans une salle",0],["Créer une association entre amis",0]],
+    aides:["Relis le document 2 et l’article 2 de la loi de 1901."],fb:"Seule la manifestation sur la voie publique doit être déclarée, car elle utilise un espace commun."};
+   const b={id:"re1b",type:"qcm",q:"Pourquoi une manifestation peut-elle être interdite ?",
+    options:["Si elle risque de troubler gravement l’ordre public","Si le maire n’est pas d’accord avec les idées défendues","Si elle a lieu un samedi"],answer:0,
+    aides:["Relis le document 2."],fb:"On n’interdit pas des idées : on interdit seulement un risque grave pour l’ordre public, sous le contrôle du juge."};
+   const c={id:"re1c",type:"qcm",q:"Un syndicat, une association sportive, un club de théâtre : quelle liberté utilisent-ils ?",
+    options:["La liberté d’association","La liberté de la presse","Le droit à la vie privée"],answer:0,
+    aides:["Relis l’article 11 de la Convention européenne."],fb:"S’associer permet d’agir ensemble : c’est une liberté collective essentielle à la démocratie."};
+   return D?[b,c]:[a,b,c];
+  },
+  cas:[["Participer à une marche pour le climat déclarée en préfecture",0],["Créer une association pour aider les personnes âgées",0],["Casser des vitrines pendant une manifestation",1],["Créer un groupe qui appelle à attaquer des personnes",1],["Adhérer à un syndicat",0],["Bloquer l’accès d’un hôpital avec une manifestation",1]],
+  raisons:[["Interdire une manifestation où des violences graves sont annoncées",1],["Dissoudre un groupe qui appelle à la haine contre des personnes",0],["Interdire de bloquer l’entrée d’un hôpital",1]],
+  inst:{q:"Le préfet interdit une manifestation. Les organisateurs pensent que c’est injuste. Que peuvent-ils faire ?",
+   options:["Saisir le juge en urgence pour faire suspendre l’interdiction","Manifester quand même avec violence","Demander à la CNIL","Rien : la décision du préfet est définitive"],answer:0,
+   fb:"Dans un État de droit, la décision du préfet est contrôlée par un juge. Le Défenseur des droits contrôle aussi le comportement des forces de l’ordre pendant les manifestations, et la CEDH peut condamner un État."},
+  piste:"Piste pour une situation réelle : cherche sur vie-publique.fr un exemple de manifestation interdite puis autorisée par le juge, ou une association dissoute.",
+  trous:[["La liberté de réunion permet de se ","t1",", de manifester et de créer des ","t2","."],
+         ["Par exemple, on peut participer à une ","t3"," ou adhérer à un syndicat."],
+         ["Une manifestation dans la rue doit être ","t4"," à la mairie ou à la préfecture."],
+         ["Elle peut être ","t5"," si elle menace gravement l’","t6","."],
+         ["Le ","t7"," contrôle ces décisions, et la ","t8"," peut condamner un État."]],
+  banque:"réunir • associations • manifestation • déclarée • interdite • ordre public • juge • CEDH",
+  mots:["réunion","manifestation","association","déclaration","ordre public","1901","juge","CEDH"],
+  syn:["Se réunir, manifester, s’associer","Manifestation, club, syndicat","Déclaration ; interdiction si trouble grave ; pas de groupes violents","Le juge, le Défenseur des droits, la CEDH"]
+ },
+ presse:{
+  nom:"La liberté de la presse", court:"Presse", emoji:"📰", col:"var(--red)",
+  sites:[...SITES_BASE,["Reporters sans frontières","https://rsf.org/fr"]],
+  docs:()=>[
+   docBox("📄 Document 1 — Loi du 29 juillet 1881 sur la liberté de la presse","var(--red)",[
+    lawBox("Article 1er — texte original",["« L’imprimerie et la librairie sont libres. »"]),
+    lawBox("Article 2 (depuis la loi du 4 janvier 2010) — extrait",["« Le secret des sources des journalistes est protégé dans l’exercice de leur mission d’information du public. »"]),
+    P("**En clair :** on peut publier un journal sans autorisation. Un journaliste n’est pas obligé de révéler qui lui a donné une information : sinon, plus personne n’oserait lui parler.")],
+    "Loi du 29 juillet 1881. L’imprimerie et la librairie sont libres. Le secret des sources des journalistes est protégé."),
+   docBox("📄 Document 2 — Pourquoi la presse est-elle essentielle ?","var(--red)",[
+    P("La liberté de la presse découle de l’article 11 de la Déclaration de 1789 et de l’article 10 de la Convention européenne des droits de l’homme (liberté de « recevoir ou de communiquer des informations »)."),
+    P("Une presse libre et **pluraliste** (avec des journaux d’opinions différentes) permet aux citoyens de s’informer, de débattre et de contrôler ceux qui gouvernent. C’est pourquoi l’**Arcom** veille au pluralisme à la télévision et à la radio.")],
+    "Document 2. La liberté de la presse découle de l’article 11 de 1789 et de l’article 10 de la Convention européenne. Une presse libre et pluraliste permet de s’informer, de débattre et de contrôler le pouvoir."),
+   docBox("📄 Document 3 — Les limites fixées par la loi","var(--red)",[
+    UL(["un journal ne peut pas publier de **diffamation** ni d’**injure** ;",
+        "il doit respecter la **vie privée** des personnes ;",
+        "il doit respecter la **présomption d’innocence** : on ne présente pas une personne comme coupable avant son jugement ;",
+        "une personne mise en cause a un **droit de réponse** dans le même journal."]),
+    el("p",{class:"src"},"Sources : loi du 29 juillet 1881 ; Code civil, art. 9-1 ; vie-publique.fr ; rsf.org.")],
+    "Document 3. Un journal ne peut pas publier de diffamation ni d’injure, doit respecter la vie privée et la présomption d’innocence. Une personne mise en cause a un droit de réponse.")
+  ],
+  comp:(D,X)=>{
+   const a={id:"pr1a",type:"qcm",q:"Que signifie « l’imprimerie et la librairie sont libres » ?",
+    options:["On peut publier un journal ou un livre sans demander d’autorisation","Les livres sont gratuits","Seul l’État peut imprimer des journaux"],answer:0,
+    aides:["Pense à la censure au XVIIIe siècle (chapitre sur les Lumières)."],fb:"En 1881, la République met fin à la censure : publier devient libre, mais les abus restent punis."};
+   const b={id:"pr1b",type:"qcm",q:"Pourquoi protéger le secret des sources des journalistes ?",
+    options:["Pour que des témoins osent donner des informations sans être menacés","Pour que les journalistes puissent inventer des informations","Pour cacher les informations au public"],answer:0,
+    aides:["Relis le « En clair » du document 1."],fb:"Sans secret des sources, les lanceurs d’alerte et les témoins se tairaient : le public serait moins bien informé."};
+   const c={id:"pr1c",type:"qcm",q:"Qu’est-ce qu’une presse « pluraliste » ?",
+    options:["Une presse où existent des journaux d’opinions différentes","Une presse qui n’écrit que des articles au pluriel","Une presse contrôlée par un seul parti"],answer:0,
+    aides:["Relis le document 2."],fb:"Le pluralisme permet à chacun de comparer les points de vue et de se faire son propre avis."};
+   return D?[a,c]:[a,b,c];
+  },
+  cas:[["Publier une enquête sur un ministre, avec des preuves",0],["Critiquer la politique du gouvernement dans un éditorial",0],["Présenter un suspect comme coupable avant son jugement",1],["Publier la photo d’une personnalité dans sa maison sans son accord",1],["Refuser de dire qui a donné une information",0],["Publier une fausse accusation contre un maire",1]],
+  raisons:[["Interdire de publier une fausse accusation (diffamation)",0],["Respecter la présomption d’innocence d’un suspect",0],["Interdire de publier, pendant une prise d’otages, la position des policiers",1]],
+  inst:{q:"Qui veille au pluralisme à la télévision et à la radio ?",
+   options:["L’Arcom","La CNIL","Le Défenseur des droits","Le ministère des Sports"],answer:0,
+   fb:"L’Arcom contrôle les chaînes de télévision et de radio. Les abus de la presse sont jugés par la justice, et la CEDH protège les journalistes contre les atteintes des États."},
+  piste:"Piste pour une situation réelle : sur rsf.org, cherche le classement mondial de la liberté de la presse et un pays où des journalistes sont emprisonnés.",
+  trous:[["La liberté de la presse, c’est le droit de ","t1"," et d’informer sans autorisation."],
+         ["Elle est garantie par la loi de ","t2","."],
+         ["Les journalistes protègent le secret de leurs ","t3","."],
+         ["Mais ils ne peuvent pas publier de ","t4"," et doivent respecter la présomption d’","t5","."],
+         ["La ","t6",", l’","t7"," et la ","t8"," protègent cette liberté."]],
+  banque:"publier • 1881 • sources • diffamation • innocence • justice • Arcom • CEDH",
+  mots:["presse","1881","journaliste","sources","pluralisme","diffamation","présomption d’innocence","Arcom","CEDH"],
+  syn:["Publier et informer librement","Journaux, enquêtes, éditoriaux","Pas de diffamation, vie privée, présomption d’innocence","La justice, l’Arcom, la CEDH"]
+ }
+};
+
+const LEX = {
+ "liberté fondamentale":"Droit essentiel de la personne, garanti par la Constitution et les grands textes.",
+ "loi":"Règle générale votée par le Parlement, qui s’impose à tous.",
+ "ordre public":"Conditions de la vie en société (sécurité, tranquillité, salubrité, dignité humaine) que l’État doit garantir.",
+ "injure":"Insulte ou expression méprisante envers une personne, sans l’accuser d’un fait précis.",
+ "diffamation":"Accusation d’un fait précis qui porte atteinte à l’honneur ou à la réputation d’une personne.",
+ "provocation à la haine":"Propos qui poussent à détester ou à rejeter des personnes à cause de leur origine, de leur religion, de leur sexe… C’est un délit.",
+ "menaces":"Le fait d’annoncer à quelqu’un qu’on va lui faire du mal. C’est puni par la loi.",
+ "cyberharcèlement":"Harcèlement (messages, moqueries, menaces répétés) par Internet ou par téléphone. C’est un délit.",
+ "discriminer":"Traiter une personne moins bien qu’une autre à cause de son origine, de sa religion, de son sexe… C’est interdit par la loi.",
+ "laïcité":"Principe selon lequel l’État est neutre : il ne reconnaît ni ne favorise aucune religion, et garantit la liberté de conscience de tous.",
+ "image":"Ici : la représentation d’une personne (photo, vidéo). Chacun peut refuser qu’elle soit diffusée.",
+ "droit à l’image":"Droit de toute personne d’autoriser ou de refuser la diffusion de son image.",
+ "données personnelles":"Informations qui permettent d’identifier une personne : nom, adresse, photo, numéro de téléphone, localisation…",
+ "RGPD":"Règlement général sur la protection des données : loi européenne, en vigueur depuis 2018, qui protège les données personnelles.",
+ "CNIL":"Commission nationale de l’informatique et des libertés : autorité indépendante qui protège les données personnelles.",
+ "manifestation":"Rassemblement de personnes sur la voie publique pour exprimer une opinion ou une revendication.",
+ "réunion":"Rassemblement de personnes, souvent dans un lieu fermé, pour échanger des idées.",
+ "association":"Groupe de personnes réunies autour d’un projet commun, sans chercher à faire des bénéfices.",
+ "syndicats":"Associations qui défendent les intérêts des travailleurs.",
+ "dissous":"Supprimé par une décision du gouvernement.",
+ "secret des sources":"Droit d’un journaliste de ne pas révéler qui lui a donné une information.",
+ "pluraliste":"Où plusieurs opinions différentes peuvent s’exprimer.",
+ "Arcom":"Autorité de régulation de la communication audiovisuelle et numérique : elle contrôle la télévision et la radio et veille au pluralisme.",
+ "présomption d’innocence":"Principe selon lequel une personne est considérée innocente tant que sa culpabilité n’a pas été prouvée par un tribunal.",
+ "droit de réponse":"Droit d’une personne mise en cause dans un journal de faire publier sa réponse dans ce même journal.",
+ "Convention européenne des droits de l’homme":"Texte signé en 1950 par les États du Conseil de l’Europe, dont la France. Il garantit les droits fondamentaux.",
+ "CEDH":"Cour européenne des droits de l’homme, à Strasbourg. Elle juge les États qui ne respectent pas la Convention. Ne pas confondre la Cour (la CEDH) et le texte (la Convention).",
+ "Défenseur des droits":"Autorité indépendante qui aide gratuitement les victimes de discriminations, défend les droits des enfants et contrôle les forces de l’ordre.",
+ "Pharos":"Plateforme officielle (internet-signalement.gouv.fr) pour signaler un contenu illégal en ligne.",
+ "nécessaire":"Ici : indispensable. Une liberté ne peut être limitée que si on ne peut pas faire autrement, et pas plus que nécessaire."
+};
+
+const synCols = ["Définition","Exemple","Limite","Qui la protège ?"];
+const TRANS = [
+ ["Un élève publie la photo d’une amie sans lui demander",2,1],
+ ["Des lycéens défilent dans la rue pour le climat, après déclaration",3,0],
+ ["Un journaliste refuse de dire qui l’a informé",4,0],
+ ["Une personne change de religion",1,0],
+ ["Un internaute écrit qu’un voisin est un voleur, sans preuve",0,1],
+ ["Un patron refuse d’embaucher une candidate à cause de sa religion",1,1],
+ ["Des amis créent un club de jeux de société",3,0],
+ ["Un journal présente un suspect comme coupable avant son procès",4,1],
+ ["Un élève critique un film sur un forum",0,0],
+ ["Une application revend la localisation de ses utilisateurs sans les prévenir",2,1]
+];
+
+function G(){ return LIB[S.groupe]||null; }
+
+const CFG = {
+ key:"emc4e.libertes.v1", actId:"libertes4e", fichier:"Libertes",
+ titre:"Les libertés fondamentales et leurs limites",
+ sousTitre:"EMC 4ᵉ — Chapitre 5 : L’État de droit et les libertés — Activité de groupe",
+ problematique:"pourquoi nos libertés fondamentales ont-elles des limites, et qui les protège ?",
+ labelNom:"Les prénoms et noms des membres du groupe",
+ boutonDemarrer:"Commencer le dossier →",
+ niveaux:[
+  ["decouverte","🕊 Découverte","Des documents expliqués, moins de choix et un texte à trous à compléter."],
+  ["parcours","🕊🕊 Citoyen","Le niveau attendu en 4ᵉ. Une recherche guidée et un texte à rédiger avec des débuts de phrases."],
+  ["expert","🕊🕊🕊 Juriste","Une situation réelle à trouver et un texte de 8 à 10 lignes à rédiger seul."]
+ ],
+ accueil:()=>[
+  P("Votre groupe devient **expert** d’une liberté fondamentale. Vous allez étudier des textes de loi, classer des situations, faire une courte recherche sur des sites fiables, puis rédiger un texte de 8 à 10 lignes. Ensuite, chaque groupe présentera sa liberté à la classe."),
+  el("div",{class:"alerte"}, rich("**Règle de la recherche :** vous n’utilisez **que** les sites indiqués dans votre dossier. Pas de Wikipédia, de réseaux sociaux, de blogs ni de fiches non officielles. Le copier-coller est interdit : vous reformulez avec vos mots."))
+ ],
+ accueilApres:()=>[
+  el("h3",{},"Notre liberté"),
+  el("div",{class:"lvl"}, ORDRE_LIB.map(k=>el("button",{type:"button","aria-pressed":S.groupe===k?"true":"false",
+   onclick:()=>{ S.groupe=k; save(true); render(); }}, el("b",{},LIB[k].emoji+" "+LIB[k].nom), el("span",{},LIB[k].sites.slice(3).map(s=>"Site en plus : "+s[0]).join(" ")||"Sites : Éducadroit, Vie publique, Service public"))))
+ ],
+ pretADemarrer:()=>{ if(!G()){ toast("Choisissez d’abord votre liberté"); return false; } return true; },
+ get missions(){
+  const g=G(); const nm=g?g.court:"";
+  return [
+   {k:"m1",n:"Documents",t:"Je comprends les textes"+(nm?" — "+nm:""),col:g?g.col:"var(--navy)",
+    doc:()=>g?[P("Votre liberté : **"+g.nom+"**."), ...g.docs()]:[P("Revenez à l’accueil pour choisir votre liberté.")]},
+   {k:"m2",n:"Situations",t:"Autorisé ou interdit ?",col:"var(--green)",
+    doc:()=>g?[P("Appliquez les documents à des situations concrètes. Pour chacune, demandez-vous : **qui est protégé** par la limite ?")]:[]},
+   {k:"m3",n:"Recherche",t:"Ma recherche encadrée",col:"var(--purple)",
+    doc:()=>g?[
+     P("Vous devez trouver, sur **un seul** des sites ci-dessous : une **définition simple**, et "+(S.niveau==="decouverte"?"un **exemple**.":"une **situation réelle** où cette liberté n’a pas été respectée.")),
+     el("ul",{}, g.sites.map(([n,u])=>el("li",{}, el("a",{href:u,target:"_blank",rel:"noopener"},n+" ↗"), " — "+u.replace("https://","")))),
+     el("div",{class:"aidebox"}, rich("**Méthode :** 1. Tape le nom de votre liberté dans le moteur de recherche **du site**. 2. Lis la page. 3. **Ferme l’onglet** avant d’écrire : si tu peux l’expliquer sans regarder, c’est que tu as compris.")),
+     S.niveau!=="decouverte"?el("div",{class:"aidebox"}, el("b",{},"🔎 "), g.piste):null
+    ]:[]}
+  ];
+ },
+ apres:[{k:"r1",n:"Restitution",t:"Les 5 libertés de la classe",col:"var(--ochre)",
+  doc:()=>[P("Pendant que chaque groupe présente sa liberté, complète le tableau. Pour ton propre groupe, reprends ce que tu as rédigé."), tableauSynthese()]}],
+ exos:(lvl)=>{
+  const D=lvl==="decouverte", X=lvl==="expert", g=G();
+  const R={};
+  if(g){
+   const k=S.groupe;
+   R.m1=g.comp(D,X);
+   R.m2=[
+    {id:k+"_cas",type:"sort",q:"Autorisé ou interdit ?",cats:AUT,items:D?g.cas.slice(0,4):g.cas,
+     aides:["Relis le document 3 : il liste ce qui est interdit.","Une limite protège toujours quelqu’un ou quelque chose : qui ?"],
+     fb:"La liberté est la règle ; l’interdiction est l’exception, prévue par la loi."},
+    ...(D?[]:[{id:k+"_rai",type:"sort",q:"Chaque limite protège-t-elle d’abord les droits des autres, ou l’ordre public ?",cats:RAISONS,items:g.raisons,
+     aides:["L’ordre public, c’est la sécurité, la tranquillité, la santé de tous.","Les droits des autres, c’est l’honneur, la vie privée, l’égalité d’une personne."],
+     fb:"Les deux grandes raisons de limiter une liberté : protéger les droits des autres et protéger l’ordre public."}]),
+    {id:k+"_inst",type:"qcm",q:g.inst.q,options:D?g.inst.options.slice(0,3):g.inst.options,answer:0,
+     aides:["Relis le lexique : clique sur le nom des institutions."],fb:g.inst.fb}
+   ];
+   R.m3=[
+    {id:k+"_src",type:"open",q:"Le site et la page que j’ai utilisés (nom du site + titre de la page) :",
+     aides:["Exemple : « Vie publique — Qu’est-ce que la liberté d’expression ? »"],fb:"Noter sa source, c’est permettre aux autres de vérifier."},
+    {id:k+"_fiab",type:"qcm",q:"Pourquoi ce site est-il fiable ?",
+     options:["Il est publié par une institution officielle ou une organisation connue, et ses auteurs sont identifiables","Parce qu’il apparaît en premier sur le moteur de recherche","Parce qu’il a beaucoup de « j’aime »"],answer:0,
+     aides:["Qui écrit sur ce site ? Peut-on le savoir ?"],fb:"Un site fiable a un auteur identifiable et responsable de ce qu’il publie."},
+    {id:k+"_def",type:"open",q:"Ma définition de cette liberté, avec mes mots :",
+     aides:["Commence par : « C’est le droit de… »"],fb:"Exemple : "+g.syn[0]+"."},
+    {id:k+"_sit",type:"open",q:D?"Un exemple concret où l’on utilise cette liberté :":"Une situation réelle où cette liberté n’a pas été respectée (où ? quand ? qui ? qu’a décidé la justice ?) :",
+     aides:D?["Pense à ta vie de tous les jours ou à l’actualité."]:["Relis la piste 🔎 au-dessus.","Note au moins : le pays, la date, ce qui s’est passé."],
+     fb:D?"Exemple : "+g.syn[1]+".":"Une bonne réponse indique le lieu, la date, les personnes concernées et ce qu’a décidé une institution."}
+   ];
+   R.final=[];
+  }
+  R.r1=[
+   {id:"tr_lib",type:"sort",q:"De quelle liberté s’agit-il ?",cats:ORDRE_LIB.map(k=>LIB[k].court),items:(D?TRANS.slice(0,6):TRANS).map(([t,l])=>[t,l]),
+    aides:["Écoute bien les présentations des autres groupes, ou relis ton tableau."],fb:"Une même situation peut toucher plusieurs libertés, mais chacune a son domaine principal."},
+   {id:"tr_aut",type:"sort",q:"Et maintenant : autorisé ou interdit ?",cats:AUT,items:(D?TRANS.slice(0,6):TRANS).map(([t,,a])=>[t,a]),
+    aides:["Pour chaque situation, une limite prévue par la loi est-elle franchie ?"],fb:"Toutes les libertés ont des limites fixées par la loi, pour protéger les autres et l’ordre public."}
+  ];
+  return R;
+ },
+ get final(){
+  const g=G()||LIB.expression;
+  return {
+   court:"Mon texte",
+   titre:"Nous rédigeons notre texte : "+g.nom,
+   but:"Votre texte de 8 à 10 lignes servira à présenter votre liberté à la classe. Il suit les 5 étapes : définition, exemple, limite, violation, protection.",
+   sousTitre:"Notre texte sur "+g.nom.charAt(0).toLowerCase()+g.nom.slice(1),
+   banque:g.banque, trous:g.trous,
+   libre:"À vous : racontez une situation simple où cette liberté n’est pas respectée. Par exemple…",
+   consigneParcours:"Écrivez une ou deux phrases après chaque début. Mis bout à bout, vous obtiendrez votre texte.",
+   amorces:[["a1","① Définition","C’est le droit de "],["a2","② Exemple","Par exemple, "],["a3","③ Limite prévue par la loi","Mais la loi interdit "],["a4","④ Violation","Cette liberté n’est pas respectée quand "],["a5","⑤ Protection","Pour la protéger, on peut s’adresser à "]],
+   consigneExpert:"Rédigez un texte de 8 à 10 lignes, avec vos mots, qui suit les 5 étapes. Pour l’étape ④, utilisez la situation réelle trouvée pendant votre recherche, et citez votre source.",
+   planExpert:"① définition — ② exemple — ③ limite prévue par la loi (et pourquoi : droits des autres ou ordre public) — ④ une situation réelle de violation, avec sa source — ⑤ les institutions qui protègent cette liberté.",
+   mots:g.mots, motsMin:90
+  };
+ },
+ exportExtra:()=>[["Notre liberté",[G()?G().nom:"(non choisie)"]],
+  ["Tableau de synthèse des 5 libertés", ORDRE_LIB.map(k=>LIB[k].nom+" : "+synCols.map((c,i)=>c+" = "+(S.txt["syn_"+k+"_"+i]||"…")).join(" ; "))]],
+ bilanExtra:()=>[el("h3",{},"Le tableau des 5 libertés (corrigé)"), tableauCorrige()],
+ retenir:[
+  "Les **libertés fondamentales** sont garanties par la Déclaration de 1789, la Constitution, des lois (1881, 1901, 1905…) et la **Convention européenne des droits de l’homme**.",
+  "**Libertés individuelles** (expression, conscience, vie privée) et **libertés collectives** (réunion, manifestation, association, presse) sont indispensables à la démocratie.",
+  "Aucune liberté n’est absolue : la **loi** fixe des limites pour protéger **les droits des autres** et l’**ordre public**. La liberté reste la règle, la limite l’exception.",
+  "Ces libertés sont protégées par la **justice**, par des autorités indépendantes (**Défenseur des droits**, **CNIL**, **Arcom**) et, en dernier recours, par la **CEDH**.",
+  "On s’informe sur des **sites fiables**, dont l’auteur est identifiable, et on reformule avec ses mots."
+ ]
+};
+
+function tableauSynthese(){
+  return el("div",{style:"overflow-x:auto"}, el("table",{class:"rec"},
+   el("thead",{},el("tr",{},el("th",{},"Liberté"),...synCols.map(c=>el("th",{},c)))),
+   el("tbody",{}, ORDRE_LIB.map(k=>el("tr",{}, el("td",{},el("b",{},LIB[k].emoji+" "+LIB[k].nom), S.groupe===k?el("div",{class:"hint-note"},"(notre groupe)"):null),
+     ...synCols.map((c,i)=>el("td",{}, el("textarea",{style:"min-height:4.5em;min-width:9em","aria-label":LIB[k].nom+" — "+c,value:S.txt["syn_"+k+"_"+i]||"",
+       oninput:(e)=>{ S.txt["syn_"+k+"_"+i]=e.target.value; save(true); }}))))))));
+}
+function tableauCorrige(){
+  return el("div",{style:"overflow-x:auto"}, el("table",{class:"rec"},
+   el("thead",{},el("tr",{},el("th",{},"Liberté"),...synCols.map(c=>el("th",{},c)))),
+   el("tbody",{}, ORDRE_LIB.map(k=>el("tr",{}, el("td",{},el("b",{},LIB[k].nom)), ...LIB[k].syn.map(t=>el("td",{},t)))))));
+}
+
+</script>
+<script>
+"use strict";
+/* ======================= MOTEUR (commun aux activités) ======================= */
+const KEY = CFG.key, KEYA11Y = "emc4e.a11y", ACT_ID = CFG.actId;
+const LEXKEYS = Object.keys(LEX).sort((a,b)=>b.length-a.length);
+const LEXRE = new RegExp("(?<![A-Za-zÀ-ÖØ-öø-ÿ])("+LEXKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![A-Za-zÀ-ÖØ-öø-ÿ])","gi");
+let LEXSEEN = {};
+function resetLex(){ LEXSEEN = {}; }
+function wrapLex(txt){
+  const frag = document.createDocumentFragment(); let last=0, m; LEXRE.lastIndex=0;
+  while((m = LEXRE.exec(txt)) !== null){
+    const key = LEXKEYS.find(k=>k.toLowerCase()===m[0].toLowerCase());
+    if(!key || LEXSEEN[key]) continue; LEXSEEN[key]=1;
+    frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+    frag.appendChild(el("button",{class:"lex",type:"button","data-term":key,"aria-pressed":"false",
+      "aria-label":m[0]+" : afficher la définition"}, m[0]));
+    last = m.index+m[0].length;
+  }
+  frag.appendChild(document.createTextNode(txt.slice(last))); return frag;
+}
+/* Texte avec **gras** + lexique */
+function rich(txt){
+  const f=document.createDocumentFragment();
+  String(txt).split("**").forEach((part,i)=>{ if(!part) return;
+    if(i%2) f.appendChild(el("b",{},wrapLex(part))); else f.appendChild(wrapLex(part)); });
+  return f;
+}
+const P = (txt,attrs)=>el("p",attrs||{},rich(txt));
+const UL = (items)=>el("ul",{},items.map(t=>el("li",{},rich(t))));
+
+let S = { nom:"", niveau:"parcours", ecran:"accueil", rep:{}, val:{}, aide:{}, txt:{}, maj:null };
+let EX = CFG.exos("parcours");
+const LVLS = ["decouverte","parcours","expert"];
+function save(quiet){ S.maj=new Date().toISOString();
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); if(!quiet) toast("Travail enregistré"); }
+  catch(e){ if(!quiet) toast("Impossible d’enregistrer sur cet ordinateur"); } }
+function load(){ try{ const r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function toast(m){ const d=document.createElement("div"); d.className="toast"; d.textContent=m;
+  document.body.appendChild(d); setTimeout(()=>d.remove(),2200); document.getElementById("live").textContent=m; }
+function nomFichier(ext){ return CFG.fichier+"_"+(S.nom||"eleve").replace(/[^\w\-]+/g,"_")+ext; }
+
+function importBloc(){
+  const inp = el("input",{type:"file",accept:".json,application/json",style:"display:none","aria-label":"Choisir le fichier de sauvegarde",
+    onchange:(e)=>{ const fl=e.target.files&&e.target.files[0]; if(fl) importerJSON(fl); e.target.value=""; }});
+  return el("div",{class:"aidebox",style:"margin-top:16px"}, el("b",{},"Tu as déjà commencé cette activité ? "),
+    "Charge le fichier .json que tu as sauvegardé pour reprendre là où tu t’étais arrêté.",
+    el("div",{class:"row",style:"margin-top:8px"},
+      el("button",{class:"b",type:"button",onclick:()=>inp.click()},"📂 Reprendre mon travail (.json)"), inp));
+}
+function importerJSON(fl){
+  const r=new FileReader();
+  r.onload=()=>{ let o; try{ o=JSON.parse(r.result); }catch(e){ toast("Ce fichier n’est pas lisible : choisis le fichier .json de ta sauvegarde."); return; }
+    if(!o||typeof o!=="object"||!o.travail||typeof o.travail!=="object"){ toast("Ce fichier ne contient pas de sauvegarde d’activité."); return; }
+    if(o.activite!==ACT_ID){ toast("Ce fichier correspond à une autre activité : choisis la bonne sauvegarde."); return; }
+    S=Object.assign({ nom:"", niveau:"parcours", ecran:"accueil", rep:{}, val:{}, aide:{}, txt:{}, maj:null }, o.travail);
+    ["rep","val","aide","txt"].forEach(k=>{ if(!S[k]||typeof S[k]!=="object") S[k]={}; });
+    if(!LVLS.includes(S.niveau)) S.niveau="parcours";
+    if(!["accueil","bilan","final"].includes(S.ecran) && !ORDRE().some(m=>m.k===S.ecran)) S.ecran="accueil";
+    EX=CFG.exos(S.niveau); save(true); render(); window.scrollTo(0,0);
+    toast("Travail de "+(S.nom||"l’élève")+" rechargé : tu peux continuer."); };
+  r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(fl);
+}
+
+let ttsOn=false;
+function speakBtn(getText){
+  const b=el("button",{class:"speak",type:"button","aria-label":"Écouter ce texte"},"🔊 Écouter");
+  b.hidden=!ttsOn;
+  b.addEventListener("click",()=>{ if(!("speechSynthesis" in window)){ toast("La lecture audio n’est pas disponible ici"); return; }
+    const sp=window.speechSynthesis; if(sp.speaking){ sp.cancel(); b.textContent="🔊 Écouter"; return; }
+    const u=new SpeechSynthesisUtterance(typeof getText==="function"?getText():getText); u.lang="fr-FR"; u.rate=.92;
+    u.onend=()=>{ b.textContent="🔊 Écouter"; }; b.textContent="⏹ Arrêter"; sp.speak(u); });
+  b.dataset.tts="1"; return b;
+}
+function refreshTTS(){ document.querySelectorAll('[data-tts="1"]').forEach(b=>b.hidden=!ttsOn); }
+function docBox(titre,color,kids,texteBrut){
+  return el("div",{}, el("h3",{style:"color:"+color+";display:flex;align-items:center;gap:.4em;flex-wrap:wrap"},
+    titre, texteBrut?speakBtn(texteBrut):null), el("div",{class:"doc",style:"border-color:"+color}, kids));
+}
+function lawBox(ref,lines){ return el("div",{class:"law"}, el("div",{class:"ref"},ref), ...lines.map(l=>Array.isArray(l)?UL(l):P(l))); }
+
+function aideBloc(ex){
+  if(!ex.aides||!ex.aides.length) return null;
+  const box=el("div",{class:"aide"}); const n=S.aide[ex.id]||0;
+  if(n<ex.aides.length) box.appendChild(el("button",{type:"button",onclick:()=>{ S.aide[ex.id]=n+1; save(true); render(); }},
+    n===0?"💡 J’ai besoin d’un indice":"💡 Encore un coup de pouce"));
+  else box.appendChild(el("span",{class:"hint-note"},"Tu as vu toutes les aides de cet exercice."));
+  ex.aides.forEach((a,i)=>{ if(i<n) box.appendChild(el("div",{class:"aidebox"}, el("b",{},i===0?"Indice : ":"Coup de pouce : "), a)); });
+  return box;
+}
+function fbBloc(ex){
+  const v=S.val[ex.id]; if(!v) return null;
+  if(ex.type==="avis") return el("div",{class:"fb neutral",role:"status"}, el("b",{},"✎ Avis enregistré. "), el("span",{},ex.fb||""));
+  if(ex.type==="open"){
+    if(!v.ok) return el("div",{class:"fb no",role:"status"}, el("b",{},"✘ Écris au moins une phrase complète avant de vérifier."));
+    return el("div",{class:"fb ok",role:"status"}, el("b",{},"✔ Réponse enregistrée. Compare avec cet exemple : "), el("span",{},ex.fb||""));
+  }
+  const c=v.ok?"ok":(v.part?"neutral":"no");
+  const t=v.ok?"✔ C’est juste. ":(v.part?"◐ Presque : certaines réponses sont justes. ":"✘ Ce n’est pas encore ça. ");
+  return el("div",{class:"fb "+c,role:"status"}, el("b",{},t), el("span",{},ex.fb||""));
+}
+function ordreMelange(ex,champ){
+  const n=ex[champ].length, idx=[...Array(n).keys()]; if(n<2) return idx;
+  let h=2166136261; const cle=ex.id+"|"+champ;
+  for(let i=0;i<cle.length;i++){ h^=cle.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  const rnd=()=>{ h^=h<<13; h>>>=0; h^=h>>>17; h^=h<<5; h>>>=0; return h/4294967296; };
+  for(let k=0;k<8;k++) rnd();
+  for(let e=0;e<3&&idx.every((x,i)=>x===i);e++) for(let i=n-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+  return idx;
+}
+function renderEx(ex){
+  const box=el("div",{class:"ex"}); box.appendChild(el("p",{class:"qtext"}, ex.q, speakBtn(()=>ex.q)));
+  const v=S.val[ex.id];
+  if(ex.type==="order"){
+    if(!Array.isArray(S.rep[ex.id])||S.rep[ex.id].length!==ex.items.length){
+      const idx=ex.items.map((_,i)=>i); for(let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+      S.rep[ex.id]=idx; }
+    S.rep[ex.id].forEach((it,pos)=>{ const txt=ex.items[it]; let cls="item"; if(v) cls+=(it===pos?" good":" bad");
+      box.appendChild(el("div",{class:cls}, el("span",{class:"txt"},txt), el("span",{class:"ord"},
+        el("button",{type:"button","aria-label":"Monter : "+txt,disabled:pos===0,onclick:()=>{ const a=S.rep[ex.id]; [a[pos-1],a[pos]]=[a[pos],a[pos-1]]; delete S.val[ex.id]; save(true); render(); }},"▲"),
+        el("button",{type:"button","aria-label":"Descendre : "+txt,disabled:pos===S.rep[ex.id].length-1,onclick:()=>{ const a=S.rep[ex.id]; [a[pos+1],a[pos]]=[a[pos],a[pos+1]]; delete S.val[ex.id]; save(true); render(); }},"▼")))); });
+  }
+  if(ex.type==="qcm"){
+    ordreMelange(ex,"options").forEach(i=>{ const o=ex.options[i], sel=S.rep[ex.id]===i; let cls="opt";
+      if(v){ if(i===ex.answer) cls+=" good"; else if(sel) cls+=" bad"; } const id=ex.id+"_"+i;
+      box.appendChild(el("label",{class:cls,for:id}, el("input",{type:"radio",name:ex.id,id:id,checked:sel,
+        onchange:()=>{ S.rep[ex.id]=i; delete S.val[ex.id]; save(true); render(); }}), el("span",{},o),
+        v&&i===ex.answer?el("span",{class:"mark"},"✔ réponse"):(v&&sel?el("span",{class:"mark"},"✘"):null))); });
+  }
+  if(ex.type==="multi"){
+    if(!S.rep[ex.id]) S.rep[ex.id]=[];
+    ordreMelange(ex,"options").forEach(i=>{ const [o,bon]=ex.options[i], sel=S.rep[ex.id].includes(i); let cls="opt";
+      if(v){ if(bon) cls+=" good"; else if(sel) cls+=" bad"; } const id=ex.id+"_"+i;
+      box.appendChild(el("label",{class:cls,for:id}, el("input",{type:"checkbox",id:id,checked:sel,
+        onchange:(e)=>{ const a=S.rep[ex.id]; if(e.target.checked){ if(!a.includes(i)) a.push(i); } else S.rep[ex.id]=a.filter(x=>x!==i);
+          delete S.val[ex.id]; save(true); render(); }}), el("span",{},o),
+        v&&bon?el("span",{class:"mark"},"✔ à cocher"):(v&&sel?el("span",{class:"mark"},"✘"):null))); });
+  }
+  if(ex.type==="sort"||ex.type==="avis"){
+    if(!S.rep[ex.id]) S.rep[ex.id]={};
+    (ex.type==="avis"?ex.items.map((_,i)=>i):ordreMelange(ex,"items")).forEach(i=>{ const [txt,bon]=ex.items[i], cur=S.rep[ex.id][i];
+      let cls="item"; if(v&&ex.type==="sort") cls+=(cur===bon?" good":" bad");
+      const btns=ex.cats.map((c,ci)=>el("button",{class:"mini",type:"button","aria-pressed":cur===ci?"true":"false","aria-label":c+" pour : "+txt,
+        onclick:()=>{ S.rep[ex.id][i]=ci; delete S.val[ex.id]; save(true); render(); }},c));
+      box.appendChild(el("div",{class:cls}, el("span",{class:"txt"},txt), ...btns,
+        v&&ex.type==="sort"?el("span",{class:"mark"},cur===bon?"✔":"✘ → "+ex.cats[bon]):null)); });
+  }
+  if(ex.type==="open"){
+    box.appendChild(el("textarea",{style:"min-height:6em","aria-label":ex.q,value:S.rep[ex.id]||"",
+      oninput:(e)=>{ S.rep[ex.id]=e.target.value; delete S.val[ex.id]; save(true); }}));
+  }
+  const fb=fbBloc(ex); if(fb) box.appendChild(fb);
+  const ai=aideBloc(ex); if(ai) box.appendChild(ai);
+  box.appendChild(el("div",{class:"row"},
+    el("button",{class:"b primary",type:"button",onclick:()=>verifier(ex)}, ex.type==="avis"?(v?"Modifier mon avis":"Enregistrer mon avis"):(v?"Revérifier":"Vérifier ma réponse")),
+    v&&!v.ok&&ex.type!=="avis"?el("button",{class:"b",type:"button",onclick:()=>{ delete S.val[ex.id]; save(true); render(); }},"Recommencer"):null));
+  return box;
+}
+function verifier(ex){
+  let ok=false, part=false;
+  if(ex.type==="order"){ const a=S.rep[ex.id]||[]; ok=a.every((x,i)=>x===i); part=!ok&&a.some((x,i)=>x===i); }
+  if(ex.type==="qcm") ok=S.rep[ex.id]===ex.answer;
+  if(ex.type==="multi"){ const a=S.rep[ex.id]||[]; const bons=ex.options.map((o,i)=>o[1]?i:-1).filter(i=>i>=0);
+    ok=bons.every(i=>a.includes(i))&&a.every(i=>bons.includes(i)); part=!ok&&a.some(i=>bons.includes(i)); }
+  if(ex.type==="sort"){ const r=S.rep[ex.id]||{}; let n=0; ex.items.forEach(([t,b],i)=>{ if(r[i]===b) n++; }); ok=n===ex.items.length; part=!ok&&n>0; }
+  if(ex.type==="avis"){ const r=S.rep[ex.id]||{}; if(Object.keys(r).length<ex.items.length){ toast("Donne ton avis sur chaque ligne"); return; } ok=true; }
+  if(ex.type==="open") ok=String(S.rep[ex.id]||"").trim().length>=25;
+  S.val[ex.id]={ok,part}; save(true); render();
+  document.getElementById("live").textContent=ex.type==="avis"?"Avis enregistré":(ok?"Réponse juste":"Réponse à revoir");
+}
+function repTexte(ex){
+  const r=S.rep[ex.id];
+  if(ex.type==="order"&&Array.isArray(r)) return r.map(i=>ex.items[i]).join(" → ");
+  if(ex.type==="qcm"&&typeof r==="number") return ex.options[r];
+  if(ex.type==="multi"&&Array.isArray(r)) return r.map(i=>ex.options[i][0]).join(" / ")||"(rien de coché)";
+  if((ex.type==="sort"||ex.type==="avis")&&r) return ex.items.map(([t],i)=>t+" → "+(r[i]!==undefined?ex.cats[r[i]]:"?")).join(" | ");
+  if(r!==undefined&&r!==null&&r!=="") return String(r);
+  return "(pas de réponse)";
+}
+
+/* ---------- écrans ---------- */
+function ecranAccueil(){
+  const w=el("div",{}); const anc=load();
+  const c=el("div",{class:"card"}, el("h2",{},CFG.titre));
+  CFG.accueil().forEach(n=>c.appendChild(n));
+  c.appendChild(el("p",{class:"hint-note"},"Problématique de l’activité : "+CFG.problematique));
+  c.appendChild(el("label",{class:"fl",for:"nom"},CFG.labelNom||"Mon prénom et mon nom"));
+  c.appendChild(el("input",{type:"text",id:"nom",value:S.nom,placeholder:"Ex. : Camille Durand",oninput:(e)=>{ S.nom=e.target.value; save(true); }}));
+  c.appendChild(el("h3",{},"Je choisis mon parcours"));
+  c.appendChild(el("p",{class:"hint-note"},"Tu peux en changer à tout moment : tes réponses déjà validées sont conservées."));
+  c.appendChild(el("div",{class:"lvl"}, CFG.niveaux.map(([k,t,d])=>el("button",{type:"button","aria-pressed":S.niveau===k?"true":"false",
+    onclick:()=>{ S.niveau=k; EX=CFG.exos(k); save(true); render(); }}, el("b",{},t), el("span",{},d)))));
+  if(CFG.accueilApres) CFG.accueilApres().forEach(n=>c.appendChild(n));
+  c.appendChild(el("div",{class:"row"},
+    el("button",{class:"b primary",type:"button",onclick:()=>{ if(!S.nom.trim()){ toast("Écris d’abord ton prénom et ton nom"); document.getElementById("nom").focus(); return; }
+      if(CFG.pretADemarrer&&!CFG.pretADemarrer()) return;
+      goto(CFG.missions[0].k); }},CFG.boutonDemarrer||"Commencer l’enquête →"),
+    anc&&anc.nom?el("span",{class:"hint-note"},"Travail trouvé sur cet ordinateur : "+anc.nom):null));
+  c.appendChild(importBloc());
+  w.appendChild(c);
+  w.appendChild(el("div",{class:"card"}, el("h2",{},"Avant de commencer"),
+    el("p",{},"Le bouton ",el("b",{},"⚙ Affichage & lecture")," en haut permet d’agrandir le texte, d’espacer les lettres, de passer en mode sombre ou contrasté, et d’afficher des boutons pour écouter les documents à voix haute."),
+    el("p",{},"Les mots ",el("b",{},"soulignés en pointillés")," sont cliquables : ils affichent une définition."),
+    el("p",{},"Il n’y a pas de limite de temps et pas de note : tu peux recommencer autant de fois que tu veux.")));
+  return w;
+}
+function ecranMission(k){
+  resetLex();
+  const L=ORDRE(), m=L.find(x=>x.k===k), i=L.findIndex(x=>x.k===k);
+  const w=el("div",{});
+  const head=el("div",{class:"card"}, el("span",{class:"tag",style:"background:"+m.col}, m.n), el("h2",{},m.t));
+  if(m.doc) m.doc().forEach(n=>{ if(n) head.appendChild(n); });
+  w.appendChild(head);
+  const c=el("div",{class:"card"}, el("h2",{},"Travail à réaliser"));
+  (EX[k]||[]).forEach(ex=>c.appendChild(renderEx(ex)));
+  if(m.apres) m.apres().forEach(n=>{ if(n) c.appendChild(n); });
+  c.appendChild(el("div",{class:"row"},
+    el("button",{class:"b",type:"button",onclick:()=>goto(i>0?L[i-1].k:"accueil")},"← Précédent"),
+    el("span",{class:"spacer"}),
+    el("button",{class:"b primary",type:"button",onclick:()=>goto(i<L.length-1?L[i+1].k:"bilan")},i<L.length-1?"Suivant →":"Voir mon bilan →")));
+  w.appendChild(c); return w;
+}
+/* ---------- production finale ---------- */
+function ecranFinal(){
+  resetLex();
+  const F=CFG.final, D=S.niveau==="decouverte", X=S.niveau==="expert";
+  const w=el("div",{});
+  const c=el("div",{class:"card"}, el("span",{class:"tag",style:"background:var(--ochre)"},"Final"), el("h2",{},F.titre),
+    el("p",{class:"hint-note"},F.but));
+  (EX.final||[]).forEach(ex=>c.appendChild(renderEx(ex)));
+  c.appendChild(el("h3",{},F.sousTitre));
+  if(D){
+    c.appendChild(el("p",{},"Complète avec les mots de la boîte. Tu as toutes les réponses dans tes étapes."));
+    c.appendChild(el("div",{class:"aidebox"}, el("b",{},"Boîte à mots : "), F.banque));
+    F.trous.forEach(parts=>{ const p=el("p",{style:"line-height:2.6"});
+      parts.forEach(x=>{ if(/^t\d+$/.test(x)) p.appendChild(el("input",{type:"text",class:"inline","aria-label":"mot à compléter",value:S.txt[x]||"",oninput:(e)=>{ S.txt[x]=e.target.value; save(true); }}));
+        else p.appendChild(document.createTextNode(x)); }); c.appendChild(p); });
+    c.appendChild(el("label",{class:"fl",for:"libre"},F.libre));
+    c.appendChild(el("textarea",{id:"libre",style:"min-height:6em",value:S.txt.libre||"",oninput:(e)=>{ S.txt.libre=e.target.value; save(true); }}));
+  } else if(X){
+    c.appendChild(el("p",{},F.consigneExpert));
+    c.appendChild(el("div",{class:"aidebox"}, el("b",{},"Plan imposé : "), F.planExpert));
+    const ta=el("textarea",{id:"recit",style:"min-height:18em","aria-label":F.sousTitre,value:S.txt.recit||"",oninput:(e)=>{ S.txt.recit=e.target.value; maj(); save(true); }});
+    const cnt=el("p",{class:"hint-note"});
+    function maj(){ const n=(S.txt.recit||"").trim().split(/\s+/).filter(Boolean).length;
+      const m=F.mots.filter(x=>(S.txt.recit||"").toLowerCase().includes(x.toLowerCase()));
+      cnt.textContent=n+" mots • "+m.length+" / "+F.mots.length+" mots de vocabulaire employés : "+(m.join(", ")||"aucun pour l’instant"); }
+    c.appendChild(ta); c.appendChild(cnt); maj();
+  } else {
+    c.appendChild(el("p",{},F.consigneParcours));
+    c.appendChild(el("div",{class:"aidebox"}, el("b",{},"Mots à employer : "), F.mots.join(" • ")));
+    F.amorces.forEach(([id,lab,start])=>{ c.appendChild(el("label",{class:"fl",for:id},lab));
+      c.appendChild(el("textarea",{id:id,style:"min-height:4.5em","aria-label":lab,value:S.txt[id]!==undefined?S.txt[id]:start,oninput:(e)=>{ S.txt[id]=e.target.value; save(true); }})); });
+  }
+  c.appendChild(el("div",{class:"row"},
+    el("button",{class:"b",type:"button",onclick:()=>goto(CFG.missions[CFG.missions.length-1].k)},"← Précédent"),
+    el("span",{class:"spacer"}), el("button",{class:"b primary",type:"button",onclick:()=>goto(CFG.apres&&CFG.apres.length?CFG.apres[0].k:"bilan")},CFG.apres&&CFG.apres.length?"Suivant →":"Voir mon bilan →")));
+  w.appendChild(c); return w;
+}
+function redactionFaite(){
+  const F=CFG.final;
+  if(S.niveau==="decouverte"){ const n=Object.keys(S.txt).filter(k=>/^t\d+$/.test(k)&&String(S.txt[k]).trim()).length;
+    return n>=Math.ceil(F.trous.flat().filter(x=>/^t\d+$/.test(x)).length*0.75) && !!String(S.txt.libre||"").trim(); }
+  if(S.niveau==="expert") return String(S.txt.recit||"").trim().split(/\s+/).filter(Boolean).length>=F.motsMin;
+  return F.amorces.every(([id,,start])=>String(S.txt[id]||"").trim().length>start.trim().length+10);
+}
+function recitFinal(){
+  const F=CFG.final;
+  if(S.niveau==="decouverte") return F.trous.map(parts=>parts.map(x=>/^t\d+$/.test(x)?("["+(S.txt[x]||"…")+"]"):x).join("")).join("\n")+"\n"+F.libre+" "+(S.txt.libre||"…");
+  if(S.niveau==="expert") return S.txt.recit||"";
+  return F.amorces.map(([id,,start])=>S.txt[id]!==undefined?S.txt[id]:start).join("\n");
+}
+function ORDRE(){ return [...CFG.missions,{k:"final",n:"Final",t:CFG.final.court},...(CFG.apres||[])]; }
+function tousLesEx(){ const a=[]; Object.keys(EX).forEach(k=>(EX[k]||[]).forEach(ex=>a.push(ex))); return a; }
+function ecranBilan(){
+  const w=el("div",{}); let tot=0,bons=0;
+  tousLesEx().forEach(ex=>{ if(ex.type==="open"||ex.type==="avis") return; tot++; if(S.val[ex.id]&&S.val[ex.id].ok) bons++; });
+  const aides=Object.values(S.aide).reduce((a,b)=>a+b,0);
+  const c=el("div",{class:"card"}, el("h2",{},"Mon bilan"),
+    el("p",{}, el("b",{},bons+" exercices réussis sur "+tot+" (hors réponses rédigées)."), " ",
+      aides?("Tu as utilisé "+aides+" aide"+(aides>1?"s":"")+" : c’est une bonne façon de travailler, pas une triche."):"Tu n’as utilisé aucune aide."));
+  if(CFG.bilanExtra) CFG.bilanExtra().forEach(n=>c.appendChild(n));
+  c.appendChild(el("h3",{},"Ce que je dois retenir"));
+  c.appendChild(UL(CFG.retenir));
+  c.appendChild(el("h3",{},CFG.final.sousTitre));
+  c.appendChild(el("div",{class:"rep",style:"white-space:pre-wrap"}, recitFinal()||"(rien d’écrit pour l’instant)"));
+  c.appendChild(el("div",{class:"row"},
+    el("button",{class:"b",type:"button",onclick:()=>goto("final")},"← Modifier ma production"),
+    el("span",{class:"spacer"}), el("button",{class:"b primary",type:"button",onclick:()=>document.getElementById("dlgExport").showModal()},"📤 Exporter mon travail")));
+  w.appendChild(c); return w;
+}
+function goto(k){ S.ecran=k; save(true); render(); window.scrollTo(0,0);
+  const h=document.querySelector("#app h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); } }
+function render(){
+  EX=CFG.exos(S.niveau);
+  document.getElementById("barTitle").textContent="";
+  document.getElementById("barTitle").append(CFG.titre, el("span",{},CFG.sousTitre));
+  const nav=document.getElementById("steps"); nav.textContent="";
+  ORDRE().forEach(m=>{
+    const exs=EX[m.k]||[];
+    const fini=m.k==="final"?(redactionFaite()&&exs.every(e=>S.val[e.id]&&S.val[e.id].ok))
+      :exs.length>0&&exs.every(e=>S.val[e.id]&&S.val[e.id].ok);
+    nav.appendChild(el("button",{type:"button",class:fini?"done":"","aria-current":S.ecran===m.k?"true":"false",onclick:()=>goto(m.k)},
+      el("b",{},(fini?"✔ ":"")+m.n), m.t.split(" :")[0]));
+  });
+  const app=document.getElementById("app"); app.textContent="";
+  if(S.ecran==="accueil") app.appendChild(ecranAccueil());
+  else if(S.ecran==="final") app.appendChild(ecranFinal());
+  else if(S.ecran==="bilan") app.appendChild(ecranBilan());
+  else app.appendChild(ecranMission(S.ecran));
+  refreshTTS();
+}
+
+/* ---------- accessibilité ---------- */
+let A={ size:17, dys:false, lh:false, nomo:false, theme:"light", tts:false };
+function applyA11y(){
+  const r=document.documentElement;
+  r.style.setProperty("--fs",A.size+"px"); r.style.setProperty("--lh",A.lh?"2.0":"1.6");
+  r.style.setProperty("--ls",A.dys?".045em":"0em"); r.style.setProperty("--ws",A.dys?".16em":"0em");
+  r.setAttribute("data-theme",A.theme); document.body.classList.toggle("dys",A.dys); document.body.classList.toggle("nomo",A.nomo);
+  ttsOn=A.tts; refreshTTS();
+  document.querySelectorAll("#segSize button").forEach(b=>b.setAttribute("aria-pressed",(+b.dataset.v===A.size)?"true":"false"));
+  document.querySelectorAll("#segTheme button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v===A.theme)?"true":"false"));
+  document.querySelectorAll("#segRead button, #segTTS button").forEach(b=>b.setAttribute("aria-pressed",A[b.dataset.k]?"true":"false"));
+  try{ localStorage.setItem(KEYA11Y,JSON.stringify(A)); }catch(e){}
+}
+function initA11y(){
+  try{ const r=localStorage.getItem(KEYA11Y); if(r) A=Object.assign(A,JSON.parse(r)); }catch(e){}
+  document.querySelectorAll("#segSize button").forEach(b=>b.addEventListener("click",()=>{ A.size=+b.dataset.v; applyA11y(); }));
+  document.querySelectorAll("#segTheme button").forEach(b=>b.addEventListener("click",()=>{ A.theme=b.dataset.v; applyA11y(); }));
+  document.querySelectorAll("#segRead button, #segTTS button").forEach(b=>b.addEventListener("click",()=>{ A[b.dataset.k]=!A[b.dataset.k]; applyA11y(); }));
+  document.getElementById("ttsNote").textContent=("speechSynthesis" in window)?"Un bouton « Écouter » apparaîtra à côté de chaque document et de chaque consigne.":"La lecture à voix haute n’est pas disponible sur cet appareil.";
+  document.getElementById("btnA11y").addEventListener("click",()=>document.getElementById("dlgA11y").showModal());
+  document.getElementById("a11yClose").addEventListener("click",()=>document.getElementById("dlgA11y").close());
+  applyA11y();
+}
+
+/* ---------- export ---------- */
+const NIV=()=>Object.fromEntries(CFG.niveaux.map(([k,t])=>[k,t.replace(/^[^A-Za-zÀ-ÿ]+/,"")]));
+function sections(){
+  const out=[];
+  [...CFG.missions,{k:"final",n:"Final",t:CFG.final.titre},...(CFG.apres||[])].forEach(m=>{
+    const exs=EX[m.k]||[]; if(!exs.length) return;
+    out.push({titre:m.n+" — "+m.t, ex:exs.map(ex=>{ const v=S.val[ex.id];
+      return {q:ex.q, rep:repTexte(ex), st:ex.type==="avis"?"avis":(!v?"non vérifié":(v.ok?"juste":"à revoir")), aides:S.aide[ex.id]||0}; })});
+  });
+  return out;
+}
+function recapTexte(){
+  const L=[]; L.push(CFG.titre.toUpperCase()+" — travail de "+(S.nom||"(sans nom)"));
+  L.push("Parcours : "+NIV()[S.niveau]+"   •   Enregistré le "+new Date().toLocaleString("fr-FR")); L.push("");
+  sections().forEach(s=>{ L.push("— "+s.titre); s.ex.forEach(e=>{ L.push("   • "+e.q); L.push("     Réponse : "+e.rep+"   ["+e.st+"]"); if(e.aides) L.push("     Aides utilisées : "+e.aides); }); L.push(""); });
+  L.push("— "+CFG.final.sousTitre.toUpperCase()); L.push(recitFinal()||"(rien d’écrit)");
+  if(CFG.exportExtra) CFG.exportExtra().forEach(([t,lignes])=>{ L.push(""); L.push("— "+t.toUpperCase()); lignes.forEach(l=>L.push(l)); });
+  return L.join("\n");
+}
+const CRCT=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(buf){ let c=0xFFFFFFFF; for(let i=0;i<buf.length;i++) c=CRCT[(c^buf[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipStore(files){
+  const enc=new TextEncoder(); const loc=[],cen=[]; let off=0;
+  files.forEach(f=>{ const data=typeof f.data==="string"?enc.encode(f.data):f.data, name=enc.encode(f.name), crc=crc32(data);
+    const lh=new Uint8Array(30+name.length), d1=new DataView(lh.buffer);
+    d1.setUint32(0,0x04034b50,true); d1.setUint16(4,20,true); d1.setUint16(6,0x0800,true); d1.setUint32(14,crc,true); d1.setUint32(18,data.length,true); d1.setUint32(22,data.length,true); d1.setUint16(26,name.length,true); lh.set(name,30);
+    loc.push(lh,data);
+    const ch=new Uint8Array(46+name.length), d2=new DataView(ch.buffer);
+    d2.setUint32(0,0x02014b50,true); d2.setUint16(4,20,true); d2.setUint16(6,20,true); d2.setUint16(8,0x0800,true); d2.setUint32(16,crc,true); d2.setUint32(20,data.length,true); d2.setUint32(24,data.length,true); d2.setUint16(28,name.length,true); d2.setUint32(42,off,true); ch.set(name,46);
+    cen.push(ch); off+=lh.length+data.length; });
+  const cd=cen.reduce((a,b)=>a+b.length,0), eo=new Uint8Array(22), d3=new DataView(eo.buffer);
+  d3.setUint32(0,0x06054b50,true); d3.setUint16(8,files.length,true); d3.setUint16(10,files.length,true); d3.setUint32(12,cd,true); d3.setUint32(16,off,true);
+  const all=loc.concat(cen,[eo]); const out=new Uint8Array(all.reduce((a,b)=>a+b.length,0)); let p=0; all.forEach(a=>{ out.set(a,p); p+=a.length; }); return out;
+}
+function xe(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function wP(text,o){ o=o||{}; const f=o.font||"Calibri";
+  const rpr="<w:rPr><w:rFonts w:ascii='"+f+"' w:hAnsi='"+f+"'/>"+(o.b?"<w:b/>":"")+(o.i?"<w:i/>":"")+"<w:sz w:val='"+(o.sz||22)+"'/><w:szCs w:val='"+(o.sz||22)+"'/>"+(o.color?"<w:color w:val='"+o.color+"'/>":"")+"<w:lang w:val='fr-FR'/></w:rPr>";
+  const ppr="<w:pPr><w:spacing w:before='"+(o.before||0)+"' w:after='"+(o.after==null?100:o.after)+"'/>"+(o.ind?"<w:ind w:left='"+o.ind+"'/>":"")+(o.border?"<w:pBdr><w:bottom w:val='single' w:sz='8' w:space='4' w:color='"+o.border+"'/></w:pBdr>":"")+"</w:pPr>";
+  return "<w:p>"+ppr+"<w:r>"+rpr+"<w:t xml:space='preserve'>"+xe(text)+"</w:t></w:r></w:p>"; }
+function docxBytes(){
+  let b=wP(CFG.titre,{font:"Georgia",b:true,sz:34,color:"1B2F86",after:60});
+  b+=wP("Travail de "+(S.nom||"(sans nom)")+"  •  Parcours "+NIV()[S.niveau]+"  •  "+new Date().toLocaleString("fr-FR"),{i:true,sz:18,color:"535A72",after:240,border:"B3161B"});
+  sections().forEach(s=>{ b+=wP(s.titre,{font:"Georgia",b:true,sz:26,color:"B3161B",before:240,after:100});
+    s.ex.forEach(e=>{ b+=wP(e.q,{b:true,sz:21,after:40}); b+=wP("Réponse : "+e.rep,{sz:21,ind:360,after:30});
+      b+=wP("["+e.st+(e.aides?("  •  "+e.aides+" aide"+(e.aides>1?"s":"")+" utilisée"+(e.aides>1?"s":"")):"")+"]",{i:true,sz:17,color:"535A72",ind:360,after:140}); }); });
+  b+=wP(CFG.final.sousTitre,{font:"Georgia",b:true,sz:26,color:"B3161B",before:280,after:120});
+  (recitFinal()||"(rien d’écrit)").split("\n").forEach(l=>{ b+=wP(l,{sz:22,after:80}); });
+  if(CFG.exportExtra) CFG.exportExtra().forEach(([t,lignes])=>{ b+=wP(t,{font:"Georgia",b:true,sz:26,color:"B3161B",before:280,after:120}); lignes.forEach(l=>{ b+=wP(l,{sz:21,after:60}); }); });
+  const doc="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><w:document xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'><w:body>"+b+
+    "<w:sectPr><w:pgSz w:w='11906' w:h='16838'/><w:pgMar w:top='1134' w:right='1134' w:bottom='1134' w:left='1134'/></w:sectPr></w:body></w:document>";
+  const ct="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/word/document.xml' ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'/></Types>";
+  const rels="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='word/document.xml'/></Relationships>";
+  return zipStore([{name:"[Content_Types].xml",data:ct},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:doc}]);
+}
+async function telechargerBlob(blob,nom,msg){
+  try{ if(window.claude&&typeof window.claude.use==="function"){ const d=await window.claude.use("downloads"); if(d){ await d.save({filename:nom,data:blob}); toast(msg+" proposé au téléchargement"); return; } } }catch(e){}
+  try{ const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toast(msg+" téléchargé"); }
+  catch(e){ toast("Téléchargement impossible : utilise « Copier » ou « Imprimer »"); }
+}
+async function copier(){ const t=recapTexte();
+  try{ await navigator.clipboard.writeText(t); toast("Travail copié : colle-le dans Éléa"); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.left="-9999px"; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Travail copié"); }catch(_){ toast("Copie impossible sur cet appareil"); } ta.remove(); } }
+function initExport(){
+  const dlg=document.getElementById("dlgExport");
+  document.getElementById("btnExport").addEventListener("click",()=>dlg.showModal());
+  document.getElementById("exClose").addEventListener("click",()=>dlg.close());
+  document.getElementById("exDocx").addEventListener("click",()=>{ let by; try{ by=docxBytes(); }catch(e){ toast("Création du document Word impossible"); return; }
+    telechargerBlob(new Blob([by],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}),nomFichier(".docx"),"Document Word"); });
+  document.getElementById("exJson").addEventListener("click",()=>{ S.maj=new Date().toISOString();
+    telechargerBlob(new Blob([JSON.stringify({activite:ACT_ID,version:1,travail:S},null,2)],{type:"application/json"}),nomFichier(".json"),"Sauvegarde"); });
+  document.getElementById("exCopy").addEventListener("click",copier);
+  document.getElementById("exPrint").addEventListener("click",()=>{ dlg.close(); setTimeout(()=>window.print(),120); });
+  document.getElementById("btnSave").addEventListener("click",()=>save(false));
+  document.getElementById("btnHome").addEventListener("click",()=>goto("accueil"));
+  const pop=document.getElementById("pop"); let POPBTN=null;
+  function hidePop(f){ if(pop.hidden) return; pop.hidden=true; if(POPBTN){ POPBTN.setAttribute("aria-pressed","false"); if(f) POPBTN.focus(); } POPBTN=null; }
+  function showPop(btn,term){
+    document.querySelectorAll("button.lex").forEach(x=>x.setAttribute("aria-pressed","false"));
+    document.getElementById("popTerm").textContent=term; document.getElementById("popDef").textContent=LEX[term]||"";
+    const z=document.getElementById("popTTS"); z.textContent=""; z.appendChild(speakBtn(()=>term+". "+(LEX[term]||""))); refreshTTS();
+    pop.hidden=false; pop.style.left="0px"; pop.style.top="0px";
+    const r=btn.getBoundingClientRect(), pr=pop.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=document.documentElement.clientHeight;
+    const left=Math.min(Math.max(8,r.left-24),Math.max(8,vw-pr.width-8)); let top=r.bottom+12;
+    if(top+pr.height>vh-8&&r.top-12-pr.height>8) top=r.top-12-pr.height;
+    pop.style.left=left+"px"; pop.style.top=top+"px"; btn.setAttribute("aria-pressed","true"); POPBTN=btn;
+    document.getElementById("popClose").focus(); document.getElementById("live").textContent=term+" : "+(LEX[term]||"");
+  }
+  document.getElementById("popClose").addEventListener("click",()=>hidePop(true));
+  document.addEventListener("click",(e)=>{ const b=e.target.closest?e.target.closest("button.lex"):null;
+    if(b){ if(POPBTN===b) hidePop(false); else showPop(b,b.getAttribute("data-term")); return; }
+    if(!pop.hidden&&!e.target.closest("#pop")) hidePop(false); });
+  document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") hidePop(true); });
+  window.addEventListener("resize",()=>hidePop(false)); window.addEventListener("scroll",()=>hidePop(false),true);
+}
+(function init(){
+  const saved=load();
+  if(saved&&typeof saved==="object"){ S=Object.assign(S,saved); ["rep","val","aide","txt"].forEach(k=>{ if(!S[k]) S[k]={}; }); if(!LVLS.includes(S.niveau)) S.niveau="parcours"; }
+  EX=CFG.exos(S.niveau); initA11y(); initExport(); render();
+  window.addEventListener("beforeunload",()=>save(true)); setInterval(()=>save(true),20000);
+})();
+</script>
+</body>
+</html>
